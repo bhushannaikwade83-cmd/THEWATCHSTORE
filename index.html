@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>The Watch Store | Time, Perfected</title>
+    
+    <!-- Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for rapid, scalable styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        white: '#FFFFFF',
+                        offWhite: '#F9F6F1',
+                        royalBlue: '#1A3C6E',
+                        warmGold: '#C9A84C',
+                        champagne: '#F5EDD6',
+                        charcoal: '#1C1C1C',
+                        badge: {
+                            emerald: '#2E7D52',
+                            amber: '#E07B00',
+                            crimson: '#C0392B'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'premium-hover': '0 10px 30px rgba(26, 60, 110, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base & Animations */
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            width: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        
+        body {
+            background-color: #FFFFFF;
+            color: #1C1C1C;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100vw;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+        
+        /* Prevent horizontal overflow */
+        img, video, iframe {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .slide-up { animation: slideUp 0.6s ease-out forwards; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbars */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #F9F6F1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 4px; }
+
+        /* Premium Card Hover */
+        .product-card {
+            transition: all 0.4s ease;
+            border-bottom: 3px solid transparent;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(26, 60, 110, 0.1);
+            border-bottom: 3px solid #C9A84C;
+        }
+
+        .img-hover-zoom {
+            transition: transform 0.6s ease;
+        }
+        .product-card:hover .img-hover-zoom {
+            transform: scale(1.05);
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            accent-color: #1A3C6E;
+        }
+
+        /* Glassmorphism for Admin Modal */
+        .glass-modal {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Parallax subtle effect */
+        .bg-parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* New Feature Specific Styles */
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .curtain {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #1A3C6E;
+            display: flex; align-items: center; justify-content: center;
+            animation: curtainUp 0.8s 0.5s ease-in-out forwards;
+            pointer-events: none;
+        }
+        @keyframes curtainUp {
+            to { transform: translateY(-100%); }
+        }
+        .ticker-wrap {
+            width: 100%; 
+            max-width: 100vw;
+            overflow: hidden; 
+            background: #f8f8f8; 
+            border-bottom: 1px solid #eee; 
+            white-space: nowrap;
+        }
+        .ticker-content {
+            display: inline-block; animation: ticker 25s linear infinite; padding: 5px 0;
+        }
+        @keyframes ticker { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+        
+        /* Mobile-specific improvements */
+        @media (max-width: 640px) {
+            .touch-manipulation {
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            button, a {
+                -webkit-tap-highlight-color: rgba(201, 168, 76, 0.2);
+            }
+            
+            input, textarea, select {
+                font-size: 16px !important; /* Prevents zoom on iOS */
+            }
+            
+            .line-clamp-1 {
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 1;
+                line-clamp: 1;
+            }
+            
+            .line-clamp-2 {
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+                line-clamp: 2;
+            }
+            
+            /* Ensure all containers respect viewport */
+            body, html {
+                width: 100%;
+                max-width: 100vw;
+                overflow-x: hidden;
+                position: relative;
+            }
+            
+            /* Prevent horizontal scroll */
+            * {
+                max-width: 100%;
+            }
+            
+            /* Ensure containers don't exceed viewport */
+            .max-w-7xl, .max-w-4xl, .max-w-3xl, .max-w-2xl, .max-w-md {
+                width: 100%;
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+        
+        /* Better mobile spacing */
+        @media (max-width: 768px) {
+            section {
+                padding-top: 2rem;
+                padding-bottom: 2rem;
+            }
+            
+            .product-card {
+                min-height: auto;
+            }
+            
+            /* Prevent overflow on all screen sizes */
+            body, html {
+                overflow-x: hidden;
+                width: 100%;
+                max-width: 100vw;
+            }
+        }
+        
+        /* Global overflow prevention */
+        @media (max-width: 1024px) {
+            body {
+                overflow-x: hidden;
+            }
+            
+            main, header, footer {
+                overflow-x: hidden;
+                width: 100%;
+                max-width: 100vw;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-charcoal flex flex-col min-h-screen relative" style="width: 100%; max-width: 100vw; overflow-x: hidden;">
+    <div style="width: 100%; max-width: 100vw; overflow-x: hidden; position: relative;">
+    <!-- Startup Curtain Animation -->
+    <div class="curtain"><div class="text-warmGold font-serif text-4xl shimmer bg-clip-text text-transparent">THE WATCH STORE.</div></div>
+    
+    <!-- Live Ticker -->
+    <div class="ticker-wrap text-xs font-medium text-gray-600">
+        <div class="ticker-content" id="live-ticker">
+            <!-- Populated via JS -->
+        </div>
+    </div>
+
+    <!-- Announcement Bar -->
+    <div class="bg-royalBlue text-white text-[10px] sm:text-xs md:text-sm py-1.5 sm:py-2 text-center font-medium tracking-wide px-2">
+        <span class="hidden sm:inline">Free shipping on orders above ₹10,000 | </span><span>5% off for new subscribers</span>
+    </div>
+
+    <!-- Navigation -->
+    <header class="bg-white sticky top-0 z-50 transition-shadow duration-300 shadow-sm" id="main-nav" style="width: 100%; max-width: 100vw; overflow-x: hidden;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-royalBlue hover:text-warmGold transition-colors p-2 -ml-2" aria-label="Toggle menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigate('home')">
+                    <h1 class="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-royalBlue tracking-tight">
+                        THE WATCH STORE<span class="text-warmGold">.</span>
+                    </h1>
+                </div>
+
+                <!-- Desktop Nav (Simple Format Restored) -->
+                <nav class="hidden md:flex space-x-8 items-center h-full">
+                    <a href="#" onclick="navigate('home')" class="nav-link text-charcoal hover:text-royalBlue font-medium text-sm tracking-wide transition-colors relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-warmGold after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left uppercase">Home</a>
+                    <a href="#" onclick="navigate('brands')" class="nav-link text-charcoal hover:text-royalBlue font-medium text-sm tracking-wide transition-colors relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-warmGold after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left uppercase">Brands</a>
+                    <a href="#" onclick="navigate('catalog')" class="nav-link text-charcoal hover:text-royalBlue font-medium text-sm tracking-wide transition-colors relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-warmGold after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left uppercase">Catalog</a>
+                    <a href="#" onclick="navigate('ar-tryon')" class="nav-link text-charcoal hover:text-royalBlue font-medium text-sm tracking-wide transition-colors relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-warmGold after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left uppercase">AR Try-On</a>
+                    <a href="#" onclick="navigate('about')" class="nav-link text-charcoal hover:text-royalBlue font-medium text-sm tracking-wide transition-colors relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-warmGold after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left uppercase">About</a>
+                    <a href="#" onclick="navigate('contact')" class="nav-link text-charcoal hover:text-royalBlue font-medium text-sm tracking-wide transition-colors relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-warmGold after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left uppercase">Contact</a>
+                    <a href="#" onclick="navigate('special-offers')" class="nav-link text-warmGold font-bold text-sm tracking-wide uppercase animate-pulse">Offers</a>
+                </nav>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-3 sm:space-x-5">
+                    <button onclick="navigate('catalog')" class="text-royalBlue hover:text-warmGold transition-colors p-2 -mr-2 md:p-0 md:mr-0" aria-label="Search">
+                        <i data-lucide="search" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    </button>
+                    <button onclick="navigate('cart')" class="text-royalBlue hover:text-warmGold transition-colors relative p-2 -mr-2 md:p-0 md:mr-0" aria-label="Shopping cart">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 md:-top-2 md:-right-2 bg-warmGold text-white text-[10px] font-bold h-4 w-4 md:h-5 md:w-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-offWhite absolute w-full shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
+            <div class="px-4 pt-4 pb-6 space-y-2">
+                <a href="#" onclick="navigate('home'); toggleMobileMenu()" class="block px-4 py-3 text-base font-medium text-charcoal hover:text-royalBlue hover:bg-offWhite rounded-lg transition-colors uppercase active:bg-champagne">Home</a>
+                <a href="#" onclick="navigate('brands'); toggleMobileMenu()" class="block px-4 py-3 text-base font-medium text-charcoal hover:text-royalBlue hover:bg-offWhite rounded-lg transition-colors uppercase active:bg-champagne">Brands</a>
+                <a href="#" onclick="navigate('catalog'); toggleMobileMenu()" class="block px-4 py-3 text-base font-medium text-charcoal hover:text-royalBlue hover:bg-offWhite rounded-lg transition-colors uppercase active:bg-champagne">Catalog</a>
+                <a href="#" onclick="navigate('ar-tryon'); toggleMobileMenu()" class="block px-4 py-3 text-base font-medium text-charcoal hover:text-royalBlue hover:bg-offWhite rounded-lg transition-colors uppercase active:bg-champagne">AR Try-On</a>
+                <a href="#" onclick="navigate('about'); toggleMobileMenu()" class="block px-4 py-3 text-base font-medium text-charcoal hover:text-royalBlue hover:bg-offWhite rounded-lg transition-colors uppercase active:bg-champagne">About</a>
+                <a href="#" onclick="navigate('contact'); toggleMobileMenu()" class="block px-4 py-3 text-base font-medium text-charcoal hover:text-royalBlue hover:bg-offWhite rounded-lg transition-colors uppercase active:bg-champagne">Contact</a>
+                <a href="#" onclick="navigate('special-offers'); toggleMobileMenu()" class="block px-4 py-3 text-base font-bold text-warmGold hover:bg-offWhite rounded-lg transition-colors uppercase active:bg-champagne border-2 border-warmGold/30">Offers</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA (SPA Container) -->
+    <main id="app-content" class="flex-grow" style="width: 100%; max-width: 100vw; overflow-x: hidden;">
+        <!-- Pages will be injected here via JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-offWhite border-t border-champagne mt-auto" style="width: 100%; max-width: 100vw; overflow-x: hidden;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 md:py-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+                <div class="col-span-1 sm:col-span-2 md:col-span-1">
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-royalBlue mb-3 sm:mb-4">THE WATCH STORE<span class="text-warmGold">.</span></h2>
+                    <p class="text-xs sm:text-sm text-gray-600 mb-4 sm:mb-6 leading-relaxed">Curating the world's finest timepieces. Authenticity guaranteed, expert support, and unparalleled luxury service since 1995.</p>
+                    <div class="flex space-x-4 text-royalBlue">
+                        <a href="#" class="hover:text-warmGold transition-colors p-1" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                        <a href="#" class="hover:text-warmGold transition-colors p-1" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                        <a href="#" class="hover:text-warmGold transition-colors p-1" aria-label="Twitter"><i data-lucide="twitter" class="w-4 h-4 sm:w-5 sm:h-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-royalBlue mb-3 sm:mb-4">Quick Links</h3>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
+                        <li><a href="#" onclick="navigate('catalog')" class="hover:text-warmGold transition-colors block py-1">Shop All</a></li>
+                        <li><a href="#" onclick="navigate('brands')" class="hover:text-warmGold transition-colors block py-1">Our Brands</a></li>
+                        <li><a href="#" onclick="navigate('ar-tryon')" class="hover:text-warmGold transition-colors block py-1">AR Virtual Try-On</a></li>
+                        <li><a href="#" onclick="navigate('about')" class="hover:text-warmGold transition-colors block py-1">Our Story</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-royalBlue mb-3 sm:mb-4">Customer Care</h3>
+                    <ul class="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-600">
+                        <li><a href="#" onclick="navigate('contact')" class="hover:text-warmGold transition-colors block py-1">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-warmGold transition-colors block py-1">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-warmGold transition-colors block py-1">Watch Care Guide</a></li>
+                        <li><a href="#" class="hover:text-warmGold transition-colors block py-1">Warranty Information</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-serif text-base sm:text-lg font-bold text-royalBlue mb-3 sm:mb-4">Our Boutique</h3>
+                    <ul class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-600">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-2 mt-0.5 text-warmGold shrink-0"></i>
+                            <a href="https://www.google.co.in/maps/place/The+Watch+Store/@19.28219,72.8571597,18.15z/data=!3m1!5s0x3be7b04e7a522297:0xcfbea2a033f37062!4m10!1m2!2m1!1sthe+watch+store!3m6!1s0x3be7b1ec36bec749:0x151a7cc1470a1f69!8m2!3d19.281327!4d72.8590166!15sCg90aGUgd2F0Y2ggc3RvcmVaESIPdGhlIHdhdGNoIHN0b3JlkgELd2F0Y2hfc3RvcmXgAQA!16s%2Fg%2F11g8_1fr2b?entry=ttu&g_ep=EgoyMDI2MDMxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="hover:text-warmGold hover:underline transition-colors">Mira Road, Mumbai</a>
+                        </li>
+                    </ul>
+                    <button onclick="sendWhatsApp('Hello, I have a general enquiry.')" class="mt-4 sm:mt-6 w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white py-2 sm:py-2.5 px-4 rounded flex items-center justify-center transition-colors text-xs sm:text-sm touch-manipulation">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-2"></i> Chat on WhatsApp
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-8 sm:mt-10 md:mt-12 pt-6 sm:pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center text-[10px] sm:text-xs text-gray-500">
+                <p class="mb-2 md:mb-0 text-center md:text-left">&copy; 2026 The Watch Store. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <span class="cursor-pointer hover:text-royalBlue transition-colors" onclick="navigate('admin')">Admin Portal</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Checkout Modal (Hidden by default) -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/50 z-[9999] hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-lg shadow-2xl max-w-md w-full p-4 sm:p-6 my-4 relative slide-up" onclick="event.stopPropagation()">
+            <button onclick="window.closeCheckoutModal()" class="absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-400 hover:text-gray-800 p-2 -mr-2 -mt-2 sm:p-0 sm:mr-0 sm:mt-0" aria-label="Close"><i data-lucide="x" class="w-5 h-5 sm:w-6 sm:h-6"></i></button>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-royalBlue mb-2 pr-8">Complete Your Request</h2>
+            <p class="text-xs sm:text-sm text-gray-500 mb-4 sm:mb-6 font-medium" id="checkout-product-details"></p>
+            <form onsubmit="event.preventDefault(); window.submitCheckout();" class="space-y-3 sm:space-y-4 text-sm">
+                <input type="text" id="co-name" placeholder="Full Name *" required class="w-full border border-gray-300 p-3 sm:p-3 rounded outline-none focus:border-warmGold transition-colors text-base">
+                <input type="tel" id="co-phone" placeholder="Phone Number *" required class="w-full border border-gray-300 p-3 sm:p-3 rounded outline-none focus:border-warmGold transition-colors text-base">
+                <input type="email" id="co-email" placeholder="Email Address *" required class="w-full border border-gray-300 p-3 sm:p-3 rounded outline-none focus:border-warmGold transition-colors text-base">
+                <textarea id="co-address" placeholder="Residential Address *" required rows="3" class="w-full border border-gray-300 p-3 rounded outline-none focus:border-warmGold transition-colors text-base resize-none"></textarea>
+                <button type="submit" class="w-full bg-royalBlue text-white hover:bg-warmGold py-3 sm:py-3 uppercase tracking-widest font-bold rounded transition-colors flex items-center justify-center mt-2 text-sm sm:text-base">
+                    <i data-lucide="message-circle" class="w-4 h-4 mr-2"></i> Proceed to WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Templates & Application Logic -->
+    <script>
+        // ==========================================
+        // CONFIG, ROUTING & GLOBAL FALLBACKS
+        // ==========================================
+        const ROUTING_NUMBER = "918828090745"; 
+        
+        document.addEventListener('error', function (e) {
+            if (e.target.tagName && e.target.tagName.toLowerCase() === 'img') {
+                e.target.onerror = null; 
+                e.target.src = 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80'; 
+            }
+        }, true); 
+
+        // ==========================================
+        // DATABASE & PERSISTENCE
+        // ==========================================
+        const reliableWatchImages = [
+            'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80', // 0: Black watch
+            'https://images.unsplash.com/photo-1548171915-e7afaca077fb?auto=format&fit=crop&w=800&q=80', // 1: Minimalist
+            'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80', // 2: Silver watch
+            'https://images.unsplash.com/photo-1622434641406-a158123450f9?auto=format&fit=crop&w=800&q=80', // 3: Rolex style
+            'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=1920&q=80', // 4: Rolex Wide/Hero
+            'https://images.unsplash.com/photo-1587836374828-cb433c0bd4c3?auto=format&fit=crop&w=800&q=80', // 5: Tissot style
+            'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=80', // 6: Gold/Silver
+            'https://images.unsplash.com/photo-1618671195655-bfa3b8b15d6c?auto=format&fit=crop&w=800&q=80', // 7: G-Shock
+            'https://images.unsplash.com/photo-1594534475808-b18fc33b045e?auto=format&fit=crop&w=800&q=80', // 8: Classic/Vintage
+            'https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=800&q=80', // 9: Macro detail
+            'https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=800&q=80', // 10: Classic Pocket Watch
+            'https://images.unsplash.com/photo-1508656937985-618821d3f95e?auto=format&fit=crop&w=800&q=80'  // 11: Mechanism/Face
+        ];
+
+        const WatchStoreData = {
+            bannerMedia: [
+                { type: "image", src: reliableWatchImages[4], headline: "Time, Perfected.", subtext: "Explore our premium collection", cta: "Shop Now", ctaLink: "catalog" },
+                { type: "image", src: reliableWatchImages[3], headline: "This Week's Special Offers", subtext: "Up to 35% off on selected timepieces", cta: "View Offers", ctaLink: "special-offers" }
+            ],
+            defaultBrandsData: [
+                { id: 'b1', name: 'BENTLEY', desc: 'Born from the spirit of British automotive luxury. Swiss-made precision meets motorsport heritage.', origin: 'Switzerland/UK', priceRange: '₹1L–₹10L', img: reliableWatchImages[0], badge: 'EXCLUSIVE' },
+                { id: 'b2', name: 'OBLVLO', desc: 'Skeleton dials that reveal the soul of horology. Automatic movements, sapphire exhibition backs.', origin: 'China', priceRange: '₹15K–₹80K', img: reliableWatchImages[1], badge: 'TRENDING' },
+                { id: 'b3', name: 'MASERATI', desc: 'Italian passion on your wrist. Sport-inspired chronographs for the bold.', origin: 'Italy', priceRange: '₹20K–₹1.5L', img: reliableWatchImages[2], badge: 'HOT' },
+                { id: 'b4', name: 'D1 MILANO', desc: "Milan's answer to affordable luxury. Ultra-thin, ultra-stylish.", origin: 'Italy', priceRange: '₹10K–₹50K', img: reliableWatchImages[3], badge: 'NEW' },
+                { id: 'b5', name: 'INGERSOLL', desc: "America's watchmaker since 1892. Classic designs with modern movements.", origin: 'USA', priceRange: '₹8K–₹40K', img: reliableWatchImages[5], badge: '' },
+                { id: 'b6', name: 'EARNSHAW', desc: 'English heritage, Swiss precision. Inspired by the great maritime explorers.', origin: 'UK', priceRange: '₹10K–₹60K', img: reliableWatchImages[6], badge: '' },
+                { id: 'b7', name: 'ROAMER', desc: "Swiss-made reliability since 1888. The watchmaker's watchmaker.", origin: 'Switzerland', priceRange: '₹40K–₹1.2L', img: reliableWatchImages[7], badge: 'TRENDING' },
+                { id: 'b8', name: 'TOMMY HILFIGER', desc: 'Preppy American cool. Casual luxury for everyday wear.', origin: 'USA', priceRange: '₹5K–₹25K', img: reliableWatchImages[8], badge: 'SALE' },
+                { id: 'b9', name: 'GUESS', desc: 'Bold, fashion-forward designs for the style-conscious.', origin: 'USA', priceRange: '₹3K–₹20K', img: reliableWatchImages[9], badge: 'SALE' },
+                { id: 'b10', name: 'GC', desc: 'Swiss-made fashion watches with a premium edge.', origin: 'Switzerland', priceRange: '₹15K–₹60K', img: reliableWatchImages[10], badge: 'NEW' },
+                { id: 'b11', name: 'INVICTA', desc: 'American boldness. Oversized, dramatic, unmistakable.', origin: 'USA', priceRange: '₹5K–₹30K', img: reliableWatchImages[11], badge: 'HOT' },
+                { id: 'b12', name: 'CASIO', desc: 'Japanese engineering excellence. From everyday to extreme.', origin: 'Japan', priceRange: '₹1K–₹15K', img: reliableWatchImages[0], badge: 'TRENDING' },
+                { id: 'b13', name: 'DAVID GUNER', desc: 'Contemporary designs with a Turkish flair.', origin: 'Turkey', priceRange: '₹5K–₹25K', img: reliableWatchImages[1], badge: '' },
+                { id: 'b14', name: 'ALEXANDRE CHRISTIE', desc: 'Indonesian luxury with global appeal.', origin: 'Indonesia', priceRange: '₹5K–₹30K', img: reliableWatchImages[2], badge: '' },
+                { id: 'b15', name: 'MARK FAIRWHALE', desc: 'Sporty elegance meeting fashion-forward design.', origin: 'China', priceRange: '₹5K–₹20K', img: reliableWatchImages[3], badge: '' },
+                { id: 'b16', name: 'JUST CAVALLI', desc: "Roberto Cavalli's wild side, tamed into timepieces.", origin: 'Italy', priceRange: '₹10K–₹40K', img: reliableWatchImages[5], badge: '' },
+                { id: 'b17', name: 'SANTA BARBARA', desc: 'Polo-inspired timepieces exuding relaxed luxury.', origin: 'USA', priceRange: '₹8K–₹35K', img: reliableWatchImages[6], badge: '' },
+                { id: 'b18', name: 'LOUIS SCHWAB', desc: 'European craftsmanship at an accessible price point.', origin: 'Europe', priceRange: '₹5K–₹25K', img: reliableWatchImages[7], badge: '' }
+            ],
+            defaultReviews: [
+                { name: "Rahul S.", rating: 5, text: "Incredible selection and flawless service. I bought my first automatic watch here and the team was incredibly helpful.", date: "Oct 12, 2025" },
+                { name: "Priya M.", rating: 5, text: "The AR Try-on feature helped me pick the perfect size. Delivery was quick and the packaging is truly premium.", date: "Nov 04, 2025" }
+            ]
+        };
+
+        const defaultProducts = [
+            { id: 'p1', name: 'BL-90-14 Tourbillon', brand: 'BENTLEY', price: 999995, originalPrice: null, status: 'In Stock', gender: 'Men', movement: 'Automatic', img: reliableWatchImages[0], case: '44mm', water: '50m', strap: 'Leather', isSpecialOffer: false, media: [{type:'image', src:reliableWatchImages[0]},{type:'image', src:reliableWatchImages[1]}] },
+            { id: 'p2', name: 'BL-70-10 Classic', brand: 'BENTLEY', price: 118950, originalPrice: 183000, status: 'In Stock', gender: 'Men', movement: 'Automatic', img: reliableWatchImages[1], case: '42mm', water: '50m', strap: 'Stainless Steel', isSpecialOffer: true, offerDiscount: 35, offerEndDate: '2026-03-22', media: [{type:'image', src:reliableWatchImages[1]}] },
+            { id: 'p3', name: 'Skeleton Blue Edition', brand: 'OBLVLO', price: 45000, originalPrice: null, status: 'In Stock', gender: 'Men', movement: 'Automatic', img: reliableWatchImages[2], case: '43mm', water: '100m', strap: 'Rubber', isSpecialOffer: false, media: [{type:'image', src:reliableWatchImages[2]}] },
+            { id: 'p4', name: 'Rose Gold Sovereign', brand: 'OBLVLO', price: 38000, originalPrice: null, status: 'Low Stock', gender: 'Unisex', movement: 'Automatic', img: reliableWatchImages[3], case: '40mm', water: '50m', strap: 'Leather', isSpecialOffer: false, media: [{type:'image', src:reliableWatchImages[3]}] },
+            { id: 'p5', name: 'Competizione Chrono', brand: 'MASERATI', price: 85000, originalPrice: 95000, status: 'In Stock', gender: 'Men', movement: 'Quartz', img: reliableWatchImages[5], case: '45mm', water: '100m', strap: 'Stainless Steel', isSpecialOffer: true, offerDiscount: 10, offerEndDate: '2026-03-22', media: [{type:'image', src:reliableWatchImages[5]}] },
+            { id: 'p6', name: 'Traguardo Sport', brand: 'MASERATI', price: 65000, originalPrice: null, status: 'Pre-Order', gender: 'Men', movement: 'Quartz', img: reliableWatchImages[6], case: '44mm', water: '100m', strap: 'Leather', isSpecialOffer: false, media: [{type:'image', src:reliableWatchImages[6]}] },
+            { id: 'p7', name: 'Ultra Thin Silver', brand: 'D1 MILANO', price: 22000, originalPrice: null, status: 'In Stock', gender: 'Unisex', movement: 'Quartz', img: reliableWatchImages[7], case: '38mm', water: '50m', strap: 'Stainless Steel', isSpecialOffer: false, media: [{type:'image', src:reliableWatchImages[7]}] },
+            { id: 'p8', name: 'Chroma Edition', brand: 'D1 MILANO', price: 18500, originalPrice: null, status: 'In Stock', gender: 'Women', movement: 'Quartz', img: reliableWatchImages[8], case: '34mm', water: '50m', strap: 'Stainless Steel', isSpecialOffer: false, media: [{type:'image', src:reliableWatchImages[8]}] },
+            { id: 'p9', name: 'Buffalo Heritage', brand: 'INGERSOLL', price: 32000, originalPrice: null, status: 'In Stock', gender: 'Men', movement: 'Automatic', img: reliableWatchImages[9], case: '46mm', water: '50m', strap: 'Leather', isSpecialOffer: false, media: [{type:'image', src:reliableWatchImages[9]}] },
+            { id: 'p10', name: 'Longitude Navigator', brand: 'EARNSHAW', price: 28000, originalPrice: null, status: 'In Stock', gender: 'Men', movement: 'Automatic', img: reliableWatchImages[10], case: '43mm', water: '50m', strap: 'Leather', isSpecialOffer: false, media: [{type:'image', src:reliableWatchImages[10]}] },
+            { id: 'p11', name: 'Searock Pro', brand: 'ROAMER', price: 71400, originalPrice: 84000, status: 'In Stock', gender: 'Men', movement: 'Automatic', img: reliableWatchImages[11], case: '42mm', water: '100m', strap: 'Stainless Steel', isSpecialOffer: true, offerDiscount: 15, offerEndDate: '2026-03-25', media: [{type:'image', src:reliableWatchImages[11]}] },
+            { id: 'p12', name: 'Classic Preppy', brand: 'TOMMY HILFIGER', price: 12000, originalPrice: null, status: 'In Stock', gender: 'Men', movement: 'Quartz', img: reliableWatchImages[0], case: '40mm', water: '30m', strap: 'Leather', isSpecialOffer: false, media: [{type:'image', src:reliableWatchImages[0]}] }
+        ];
+
+        let brandsData = JSON.parse(localStorage.getItem('ws_brands')) || WatchStoreData.defaultBrandsData;
+        let products = JSON.parse(localStorage.getItem('ws_products')) || defaultProducts;
+        let cart = JSON.parse(localStorage.getItem('ws_cart')) || [];
+        let bannerMedia = JSON.parse(localStorage.getItem('ws_banners')) || WatchStoreData.bannerMedia;
+        let reviews = JSON.parse(localStorage.getItem('ws_reviews')) || WatchStoreData.defaultReviews;
+        let adminTab = 'inventory'; 
+        
+        function persistInventoryData() {
+            localStorage.setItem('ws_brands', JSON.stringify(brandsData));
+            localStorage.setItem('ws_products', JSON.stringify(products));
+            localStorage.setItem('ws_banners', JSON.stringify(bannerMedia));
+            localStorage.setItem('ws_reviews', JSON.stringify(reviews));
+            window.updateTicker();
+        }
+
+        // ==========================================
+        // DYNAMIC FEATURES LOGIC
+        // ==========================================
+        window.currentSlide = 0;
+        let heroInterval;
+
+        window.nextSlide = () => {
+            if(bannerMedia.length === 0) return;
+            window.currentSlide = (window.currentSlide + 1) % bannerMedia.length;
+            window.updateSliderDOM();
+        };
+
+        window.prevSlide = () => {
+            if(bannerMedia.length === 0) return;
+            window.currentSlide = (window.currentSlide - 1 + bannerMedia.length) % bannerMedia.length;
+            window.updateSliderDOM();
+        };
+
+        window.updateSliderDOM = () => {
+            const slider = document.getElementById('hero-slider');
+            if(slider) {
+                slider.style.transform = `translateX(-${window.currentSlide * 100}%)`;
+            }
+        };
+
+        function startHeroSlider() {
+            clearInterval(heroInterval);
+            if(bannerMedia.length > 1) {
+                heroInterval = setInterval(() => {
+                    if(window.currentPage === 'home') {
+                        window.nextSlide();
+                    }
+                }, 6000);
+            }
+        }
+
+        // --- CHECKOUT LOGIC ---
+        let currentCheckoutContext = '';
+        window.openCheckoutModal = (context, amount) => {
+            currentCheckoutContext = `${context} - Total: ${formatCurrency(amount)}`;
+            document.getElementById('checkout-product-details').innerText = currentCheckoutContext;
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeCheckoutModal = () => {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.submitCheckout = () => {
+            const name = document.getElementById('co-name').value;
+            const phone = document.getElementById('co-phone').value;
+            const email = document.getElementById('co-email').value;
+            const address = document.getElementById('co-address').value;
+            
+            const waMessage = `Order Request via Website:\n\nDetails: ${currentCheckoutContext}\n\nCustomer Information:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nAddress: ${address}`;
+            
+            window.closeCheckoutModal();
+            sendWhatsApp(waMessage);
+        };
+
+        // --- AI REVIEW LOGIC ---
+        window.generateAIReview = () => {
+            const name = document.getElementById('ai-rev-name').value;
+            if(!name) { showAdminToast("Please enter your name first.", true); return; }
+            
+            const product = document.getElementById('ai-rev-product').value || 'a timepiece';
+            const rating = document.getElementById('ai-rev-rating').value;
+            const highlights = document.getElementById('ai-rev-highlights').value;
+            
+            showAdminToast('AI is crafting your review...', false);
+            const btn = document.querySelector('#ai-review-form button');
+            btn.innerHTML = '<i data-lucide="loader" class="w-4 h-4 mr-2 animate-spin"></i> Generating...';
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                const isLong = Math.random() > 0.5;
+                let review = "";
+                
+                if (rating === "5") {
+                    if (isLong) {
+                        review = `I recently purchased ${product} from The Watch Store and the experience was nothing short of spectacular. ${highlights ? `I was particularly impressed by the ${highlights}. ` : ''}From the moment I browsed their catalog to the final delivery, their attention to detail and customer service were exemplary. Highly recommend this boutique to any serious collector!`;
+                    } else {
+                        review = `Absolutely thrilled with my ${product}! ${highlights ? `The ${highlights} was a great touch. ` : ''}Fantastic service and 100% authentic. 5 stars!`;
+                    }
+                } else if (rating === "4") {
+                     if (isLong) {
+                        review = `My experience getting the ${product} was very positive. The watch is beautiful and authentic. ${highlights ? `Loved the ${highlights}. ` : ''}A great addition to my collection and a very trustworthy store overall.`;
+                    } else {
+                        review = `Very happy with my ${product}. ${highlights ? `${highlights} stood out. ` : ''}Great store and solid service.`;
+                    }
+                } else {
+                    review = `I got ${product} from here. It's exactly as described. ${highlights ? `Noticed the ${highlights}. ` : ''}A decent purchasing experience.`;
+                }
+
+                document.getElementById('ai-rev-output').value = review;
+                document.getElementById('ai-review-form').classList.add('hidden');
+                document.getElementById('ai-review-result').classList.remove('hidden');
+                
+                btn.innerHTML = '<i data-lucide="sparkles" class="w-4 h-4 mr-2"></i> Generate AI Review';
+                lucide.createIcons();
+            }, 1500);
+        };
+
+        window.submitAIReview = () => {
+            const name = document.getElementById('ai-rev-name').value || "Anonymous";
+            const text = document.getElementById('ai-rev-output').value;
+            const rating = document.getElementById('ai-rev-rating').value;
+            const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+            reviews.unshift({ name, rating: Number(rating), text, date });
+            persistInventoryData();
+
+            const fallbackCopy = () => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            };
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+
+            showAdminToast('Review saved! Copied to clipboard for Google.', false);
+            
+            setTimeout(() => {
+                window.open("https://www.google.co.in/maps/place/The+Watch+Store/@19.28219,72.8571597,18.15z/data=!3m1!5s0x3be7b04e7a522297:0xcfbea2a033f37062!4m10!1m2!2m1!1sthe+watch+store!3m6!1s0x3be7b1ec36bec749:0x151a7cc1470a1f69!8m2!3d19.281327!4d72.8590166!15sCg90aGUgd2F0Y2ggc3RvcmVaESIPdGhlIHdhdGNoIHN0b3JlkgELd2F0Y2hfc3RvcmXgAQA!16s%2Fg%2F11g8_1fr2b?entry=ttu&g_ep=EgoyMDI2MDMxMS4wIKXMDSoASAFQAw%3D%3D", "_blank");
+            }, 2000);
+
+            document.getElementById('ai-review-result').classList.add('hidden');
+            document.getElementById('ai-review-form').classList.remove('hidden');
+            
+            if(window.currentPage === 'home') render('home');
+        };
+
+        // --- WATCH DNA QUIZ LOGIC ---
+        window.dnaStep = 1;
+        window.dnaScores = { classic: 0, explorer: 0, urban: 0, tech: 0 };
+        
+        window.answerDNA = (category) => {
+            window.dnaScores[category]++;
+            window.dnaStep++;
+            if (window.dnaStep > 3) {
+                let topCat = Object.keys(window.dnaScores).reduce((a, b) => window.dnaScores[a] > window.dnaScores[b] ? a : b);
+                let match = products[0]; 
+                if(topCat === 'classic') match = products.find(p => p.brand === 'BENTLEY') || match;
+                if(topCat === 'explorer') match = products.find(p => p.brand === 'CASIO') || match;
+                if(topCat === 'urban') match = products.find(p => p.brand === 'D1 MILANO') || match;
+                if(topCat === 'tech') match = products.find(p => p.movement === 'Automatic') || match;
+
+                const resultHtml = `
+                    <div class="text-center slide-up w-full">
+                        <h3 class="text-3xl font-bold mb-2 text-white">Your DNA: The ${topCat.toUpperCase()}</h3>
+                        <p class="text-champagne mb-8">We found your perfect match.</p>
+                        <div class="bg-white text-charcoal rounded-xl p-4 inline-block w-64 shadow-2xl cursor-pointer hover:scale-105 transition-transform" onclick="navigate('product', '${match.id}')">
+                            <img src="${match.img}" class="w-full h-48 object-cover rounded mb-4">
+                            <h4 class="font-bold text-royalBlue">${match.brand}</h4>
+                            <p class="text-sm truncate">${match.name}</p>
+                            <div class="mt-4 bg-warmGold text-white py-2 rounded font-bold uppercase text-xs tracking-wider">Shop Match</div>
+                        </div>
+                        <br>
+                        <button onclick="window.dnaStep=1; window.renderDNAQuestion()" class="mt-8 text-sm underline hover:text-warmGold text-white/70">Retake Quiz</button>
+                    </div>
+                `;
+                document.getElementById('dna-quiz-content').innerHTML = resultHtml;
+            } else {
+                window.renderDNAQuestion();
+            }
+        };
+
+        window.renderDNAQuestion = () => {
+            const container = document.getElementById('dna-quiz-content');
+            if(!container) return;
+            let qHtml = '';
+            if(window.dnaStep === 1) {
+                qHtml = `
+                    <div class="w-full slide-up">
+                        <h3 class="text-2xl font-bold mb-8 text-white">Question 1: Your ideal weekend?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="window.answerDNA('explorer')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Mountain Trekking</button>
+                            <button onclick="window.answerDNA('classic')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Art Gallery & Fine Dining</button>
+                            <button onclick="window.answerDNA('urban')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Exclusive Club Access</button>
+                            <button onclick="window.answerDNA('tech')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Track Day / Racing</button>
+                        </div>
+                    </div>`;
+            } else if(window.dnaStep === 2) {
+                qHtml = `
+                    <div class="w-full slide-up">
+                        <h3 class="text-2xl font-bold mb-8 text-white">Question 2: Your dream car?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="window.answerDNA('classic')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Vintage Bentley</button>
+                            <button onclick="window.answerDNA('tech')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Tesla Plaid</button>
+                            <button onclick="window.answerDNA('explorer')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Land Rover Defender</button>
+                            <button onclick="window.answerDNA('urban')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Ferrari Roma</button>
+                        </div>
+                    </div>`;
+            } else if(window.dnaStep === 3) {
+                 qHtml = `
+                    <div class="w-full slide-up">
+                        <h3 class="text-2xl font-bold mb-8 text-white">Question 3: Wrist presence?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="window.answerDNA('classic')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Subtle & Elegant</button>
+                            <button onclick="window.answerDNA('urban')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Bold Statement</button>
+                            <button onclick="window.answerDNA('tech')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Technical Marvel</button>
+                            <button onclick="window.answerDNA('explorer')" class="p-6 border border-white/30 rounded hover:bg-warmGold hover:border-warmGold transition-all text-lg font-medium text-white">Rugged & Durable</button>
+                        </div>
+                    </div>`;
+            }
+            container.innerHTML = qHtml;
+        };
+
+        // --- PRICE DROP ALERT LOGIC ---
+        window.togglePriceDrop = (id) => {
+            let alerts = JSON.parse(localStorage.getItem('ws_alerts')) || [];
+            if(!alerts.includes(id)) {
+                alerts.push(id);
+                localStorage.setItem('ws_alerts', JSON.stringify(alerts));
+                showAdminToast('Price drop alert successfully enabled!');
+                render('product', { id }); 
+            }
+        };
+
+        // --- 360 VIEW LOGIC ---
+        window.open360View = (id) => {
+            const product = products.find(p => p.id === id);
+            if(!product) return;
+            const modalHtml = `
+                <div id="modal-360" class="fixed inset-0 bg-black/90 z-[9999] flex flex-col items-center justify-center p-4 slide-up">
+                    <button onclick="document.getElementById('modal-360').remove()" class="absolute top-6 right-6 text-white hover:text-warmGold transition-colors"><i data-lucide="x" class="w-8 h-8"></i></button>
+                    <h3 class="text-white font-serif text-3xl mb-12">360° Interactive View</h3>
+                    <div class="relative w-full max-w-md aspect-square cursor-ew-resize select-none" id="view-360-container"
+                         onmousemove="window.handle360Drag(event)" ontouchmove="window.handle360Touch(event)">
+                        <img id="img-360" src="${product.img}" class="w-full h-full object-contain pointer-events-none" style="transition: transform 0.1s linear;">
+                    </div>
+                    <p class="text-gray-400 mt-12 animate-pulse"><i data-lucide="move-horizontal" class="inline w-5 h-5 mr-2"></i>Drag horizontally to rotate</p>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            lucide.createIcons();
+        };
+
+        window.handle360Drag = (e) => {
+            if(e.buttons !== 1) return;
+            const container = document.getElementById('view-360-container');
+            const img = document.getElementById('img-360');
+            if(!container || !img) return;
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const percent = x / rect.width;
+            const deg = (percent * 360) - 180;
+            img.style.transform = `rotateY(${deg}deg)`;
+        };
+
+        window.handle360Touch = (e) => {
+            const container = document.getElementById('view-360-container');
+            const img = document.getElementById('img-360');
+            if(!container || !img || !e.touches[0]) return;
+            const rect = container.getBoundingClientRect();
+            const x = e.touches[0].clientX - rect.left;
+            const percent = x / rect.width;
+            const deg = (percent * 360) - 180;
+            img.style.transform = `rotateY(${deg}deg)`;
+        };
+
+        window.updateTicker = () => {
+            const ticker = document.getElementById('live-ticker');
+            if(!ticker) return;
+            const items = products.slice(0, 8).map(p => {
+                if(p.status === 'In Stock' && p.isSpecialOffer) return `<span class="mx-6 text-emerald-600">${p.brand} ${p.name} ↓ ${formatCurrency(p.price)}</span>`;
+                if(p.status === 'Pre-Order' || p.status.includes('Out')) return `<span class="mx-6 text-red-500">${p.brand} ${p.name} 🔥 SOLD OUT</span>`;
+                return `<span class="mx-6">${p.brand} ${p.name} • ${formatCurrency(p.price)}</span>`;
+            }).join(' • ');
+            ticker.innerHTML = items + items + items; 
+        };
+
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('slide-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.scroll-anim').forEach(el => observer.observe(el));
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        const formatCurrency = (num) => '₹' + num.toLocaleString('en-IN');
+        
+        const getBadgeConfig = (status, originalPrice) => {
+            if (originalPrice) return { text: 'Sale', color: 'bg-badge-crimson' };
+            if (status === 'Low Stock') return { text: 'Low Stock', color: 'bg-badge-amber' };
+            if (status === 'Pre-Order' || status.includes('Out of Stock')) return { text: 'Sold / Pre-Order', color: 'bg-royalBlue' };
+            return { text: 'In Stock', color: 'bg-badge-emerald' };
+        };
+
+        function sendWhatsApp(message) {
+            const encoded = encodeURIComponent(message + "\n\n— Sent via The Watch Store");
+            window.open(`https://wa.me/${ROUTING_NUMBER}?text=${encoded}`, '_blank');
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count').innerText = count;
+            localStorage.setItem('ws_cart', JSON.stringify(cart));
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if(!product) return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartCount();
+            showAdminToast('Added to cart');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            if(window.currentPage === 'cart') renderCartPage();
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if(item) {
+                item.qty += delta;
+                if(item.qty <= 0) removeFromCart(productId);
+                else {
+                    updateCartCount();
+                    if(window.currentPage === 'cart') renderCartPage();
+                }
+            }
+        }
+
+        function showAdminToast(message, isError = false) {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 text-white px-6 py-3 rounded shadow-lg z-[9999] slide-up flex items-center font-medium ${isError ? 'bg-red-600' : 'bg-emerald-600'}`;
+            toast.innerHTML = `<i data-lucide="${isError ? 'alert-circle' : 'check-circle'}" class="w-5 h-5 mr-2"></i> ${message}`;
+            document.body.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => { 
+                toast.style.animation = 'fadeIn 0.3s ease-out reverse forwards'; 
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // ==========================================
+        // PAGE RENDERING FUNCTIONS
+        // ==========================================
+        
+        function renderHomePage() {
+            let heroSlides = bannerMedia.map((m, i) => `
+                <div class="min-w-full h-full relative shrink-0">
+                    ${m.type === 'video' ? 
+                        `<video src="${m.src}" autoplay loop muted playsinline class="w-full h-full object-cover opacity-60"></video>` : 
+                        `<img src="${m.src}" class="w-full h-full object-center object-cover opacity-60" alt="Banner">`
+                    }
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 sm:p-6 md:p-8 z-10">
+                        <span class="block text-warmGold font-semibold tracking-[0.15em] sm:tracking-[0.2em] uppercase text-[10px] sm:text-xs md:text-sm mb-2 sm:mb-3 md:mb-4 drop-shadow-md">${m.subtext}</span>
+                        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-3 sm:mb-4 md:mb-6 leading-tight drop-shadow-xl px-2 sm:px-4">${m.headline}</h1>
+                        <button onclick="navigate('${m.ctaLink}')" class="bg-royalBlue text-white hover:bg-warmGold active:scale-95 px-5 py-2.5 sm:px-6 sm:py-3 md:px-8 md:py-4 uppercase tracking-widest text-[11px] sm:text-xs md:text-sm font-semibold transition-all shadow-premium hover:shadow-premium-hover rounded-sm touch-manipulation">${m.cta}</button>
+                    </div>
+                </div>
+            `).join('');
+
+            let heroHtml = `
+                <section class="relative h-[50vh] sm:h-[60vh] md:h-[85vh] flex items-center bg-black overflow-hidden group">
+                    <div id="hero-slider" class="absolute inset-0 w-full h-full flex transition-transform duration-1000 ease-in-out">
+                        ${heroSlides}
+                    </div>
+                    <button onclick="window.nextSlide()" class="absolute right-2 sm:right-3 md:right-4 w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-white/10 hover:bg-white/30 active:bg-white/40 rounded-full flex items-center justify-center text-white backdrop-blur-sm z-20 transition-colors touch-manipulation" aria-label="Next slide"><i data-lucide="chevron-right" class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6"></i></button>
+                    <button onclick="window.prevSlide()" class="absolute left-2 sm:left-3 md:left-4 w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-white/10 hover:bg-white/30 active:bg-white/40 rounded-full flex items-center justify-center text-white backdrop-blur-sm z-20 transition-colors touch-manipulation" aria-label="Previous slide"><i data-lucide="chevron-left" class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6"></i></button>
+                </section>`;
+
+            const badgeColors = { 'NEW': 'bg-emerald-600', 'TRENDING': 'bg-royalBlue', 'SALE': 'bg-red-600', 'HOT': 'bg-amber-600', 'EXCLUSIVE': 'bg-purple-600' };
+            const brandSquaresHtml = brandsData.map(b => {
+                const badge = b.badge ? `<div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 ${badgeColors[b.badge] || 'bg-royalBlue'} text-white text-[9px] font-bold px-3 py-1 rounded shadow-md z-10 whitespace-nowrap uppercase tracking-wider">${b.badge}</div>` : '';
+                return `
+                <div class="flex flex-col items-center mx-3 scroll-anim pt-2 pb-4">
+                    <div class="flex-shrink-0 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-40 lg:h-40 bg-white rounded-full shadow-sm border border-gray-200 relative group cursor-pointer hover:shadow-premium hover:border-warmGold active:scale-95 transition-all duration-300 flex flex-col items-center justify-center overflow-visible touch-manipulation" onclick="navigate('catalog', {brand: '${b.name}'})">
+                        <h3 class="font-sans text-sm sm:text-base md:text-xl lg:text-2xl font-black text-charcoal group-hover:text-royalBlue transition-colors text-center tracking-widest group-hover:scale-110 duration-300 px-1 sm:px-2">${b.name.toUpperCase()}</h3>
+                        ${badge}
+                    </div>
+                </div>`;
+            }).join('');
+
+            const newArrivalsHtml = products.slice(0, 8).map(p => {
+                const badge = getBadgeConfig(p.status, p.originalPrice);
+                return `
+                <div class="product-card bg-white rounded-sm overflow-hidden flex flex-col group relative shadow-sm border border-gray-100 scroll-anim">
+                    <div class="relative h-48 sm:h-56 md:h-64 overflow-hidden bg-offWhite cursor-pointer" onclick="navigate('product', '${p.id}')">
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover object-center img-hover-zoom">
+                        <div class="absolute top-2 left-2 sm:top-3 sm:left-3 z-10">
+                            <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white px-2 sm:px-3 py-0.5 sm:py-1 rounded-full ${badge.color} shadow-sm">${badge.text}</span>
+                        </div>
+                    </div>
+                    <div class="p-3 sm:p-4 md:p-5 flex flex-col flex-grow bg-white">
+                        <span class="text-[9px] sm:text-[10px] text-gray-500 uppercase tracking-widest mb-1">${p.brand}</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-royalBlue mb-1 leading-tight cursor-pointer hover:text-warmGold transition-colors line-clamp-2" onclick="navigate('product', '${p.id}')">${p.name}</h3>
+                        <p class="text-[10px] sm:text-xs text-gray-400 mb-3 sm:mb-4 line-clamp-1">${p.movement} • ${p.case}</p>
+                        <div class="mt-auto flex justify-between items-center pt-2 gap-2">
+                            <div class="flex flex-col min-w-0 flex-1">
+                                ${p.originalPrice ? `<span class="text-[9px] sm:text-[10px] text-gray-400 line-through">${formatCurrency(p.originalPrice)}</span>` : ''}
+                                <span class="font-semibold text-charcoal text-base sm:text-lg truncate">${formatCurrency(p.price)}</span>
+                            </div>
+                            <div class="flex gap-1.5 sm:gap-2 flex-shrink-0">
+                                <button onclick="navigate('ar-tryon'); event.stopPropagation();" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-champagne text-royalBlue hover:bg-warmGold hover:text-white transition-colors flex items-center justify-center shadow-sm" title="Try On Wrist" aria-label="Try On Wrist">
+                                    <i data-lucide="scan-face" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                </button>
+                                <button onclick="addToCart('${p.id}'); event.stopPropagation();" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-royalBlue text-white hover:bg-warmGold transition-colors flex items-center justify-center shadow-sm" title="Add to Cart" aria-label="Add to Cart">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const specialOffers = products.filter(p => p.isSpecialOffer).slice(0,4);
+            const offersHtml = specialOffers.map(p => `
+                <div class="product-card bg-white rounded-sm overflow-hidden flex flex-col group relative shadow-sm border border-warmGold/30 scroll-anim">
+                    <div class="absolute inset-0 shimmer opacity-10 pointer-events-none"></div>
+                    <div class="relative h-48 sm:h-56 md:h-60 overflow-hidden bg-offWhite cursor-pointer" onclick="navigate('product', '${p.id}')">
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover object-center img-hover-zoom">
+                        <div class="absolute top-2 right-2 sm:top-3 sm:right-3 z-10 bg-red-600 text-white text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 sm:py-1 rounded shadow-md">-${p.offerDiscount}%</div>
+                        <div class="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 bg-warmGold text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 sm:py-1 rounded uppercase tracking-wider shadow-md">This Week</div>
+                    </div>
+                    <div class="p-3 sm:p-4 md:p-5 flex flex-col flex-grow bg-white z-20">
+                        <span class="text-[9px] sm:text-[10px] text-gray-500 uppercase tracking-widest mb-1">${p.brand}</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-royalBlue mb-1 leading-tight cursor-pointer hover:text-warmGold transition-colors line-clamp-2" onclick="navigate('product', '${p.id}')">${p.name}</h3>
+                        <div class="mt-auto pt-3 sm:pt-4 border-t border-gray-100 flex flex-col">
+                            <span class="text-[10px] sm:text-xs text-red-500 mb-2 font-medium">Ends: ${p.offerEndDate || 'Sunday Midnight'}</span>
+                            <div class="flex justify-between items-center gap-2">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[9px] sm:text-[10px] text-gray-400 line-through">${formatCurrency(p.originalPrice || (p.price*1.3))}</span>
+                                    <span class="font-semibold text-warmGold text-base sm:text-lg truncate">${formatCurrency(p.price)}</span>
+                                </div>
+                                <button onclick="addToCart('${p.id}'); event.stopPropagation();" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-royalBlue text-white hover:bg-warmGold active:scale-95 transition-colors flex items-center justify-center shadow-sm flex-shrink-0 touch-manipulation" title="Add to Cart" aria-label="Add to Cart">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`).join('');
+                
+            const reviewHtml = reviews.slice(0, 3).map(r => `
+                <div class="bg-offWhite p-6 rounded border border-champagne">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-bold text-royalBlue">${r.name}</span>
+                        <span class="text-xs text-gray-500">${r.date}</span>
+                    </div>
+                    <div class="flex text-warmGold mb-3">
+                        ${'<i data-lucide="star" class="w-4 h-4 fill-current"></i>'.repeat(r.rating)}
+                    </div>
+                    <p class="text-gray-600 text-sm italic">"${r.text}"</p>
+                </div>
+            `).join('');
+
+            return `
+            <div class="fade-in">
+                ${heroHtml}
+
+                <!-- Featured Brands -->
+                <section class="py-10 sm:py-12 md:py-16 bg-offWhite border-b border-champagne overflow-hidden relative">
+                    <div class="max-w-7xl mx-auto px-4 mb-6 sm:mb-8 flex justify-between items-center">
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-royalBlue scroll-anim">Featured Brands</h2>
+                        <div class="flex gap-2">
+                            <button class="w-8 h-8 rounded border border-royalBlue text-royalBlue hover:bg-royalBlue hover:text-white active:scale-95 flex items-center justify-center transition-colors touch-manipulation" aria-label="Previous brands"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                            <button class="w-8 h-8 rounded border border-royalBlue text-royalBlue hover:bg-royalBlue hover:text-white active:scale-95 flex items-center justify-center transition-colors touch-manipulation" aria-label="Next brands"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                    <div class="flex overflow-x-auto no-scrollbar pb-6 sm:pb-8 px-4 items-center" style="mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);">
+                        ${brandSquaresHtml}
+                    </div>
+                </section>
+
+                <!-- Special Offers -->
+                <section class="py-12 sm:py-16 md:py-20 bg-white">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-8 sm:mb-10 md:mb-12 scroll-anim">
+                            <span class="inline-block bg-warmGold text-white text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full uppercase tracking-widest mb-3 sm:mb-4 shimmer">Limited Time</span>
+                            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-royalBlue relative inline-block">This Week's Offers
+                                <div class="absolute -bottom-2 left-0 w-full h-1 bg-warmGold" style="animation: scaleX 1s ease-out forwards; transform-origin: left;"></div>
+                            </h2>
+                            <p class="text-sm sm:text-base text-gray-500 mt-3 sm:mt-4 px-4">Handpicked deals — refreshed every week.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-10">
+                            ${offersHtml}
+                        </div>
+                        <div class="text-center scroll-anim">
+                            <button onclick="navigate('special-offers')" class="border border-royalBlue text-royalBlue px-6 sm:px-8 py-2.5 sm:py-3 uppercase tracking-widest text-xs sm:text-sm font-semibold hover:bg-royalBlue hover:text-white active:scale-95 transition-colors touch-manipulation">View All Offers →</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Watch DNA Quiz -->
+                <section class="py-12 sm:py-16 md:py-20 bg-royalBlue text-white overflow-hidden relative scroll-anim min-h-[400px] sm:min-h-[500px] flex items-center">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&q=80&w=1920')] opacity-10 bg-cover bg-center"></div>
+                    <div class="max-w-4xl mx-auto px-4 relative z-10 text-center w-full flex flex-col items-center">
+                        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">Find Your Watch DNA</h2>
+                        <p class="text-champagne mb-6 sm:mb-8 md:mb-10 text-sm sm:text-base px-4">Take our 3-question profile matcher to find the timepiece that aligns with your personality.</p>
+                        
+                        <div id="dna-quiz-content" class="bg-white/10 backdrop-blur-md p-4 sm:p-6 md:p-8 rounded-xl border border-white/20 shadow-2xl w-full flex items-center justify-center min-h-[200px] sm:min-h-[250px]">
+                            <!-- Quiz dynamically renders here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- New Arrivals -->
+                <section class="py-12 sm:py-16 md:py-20 bg-offWhite border-t border-champagne">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex justify-between items-end mb-8 sm:mb-10 md:mb-12">
+                            <div>
+                                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-royalBlue">New Arrivals</h2>
+                                <p class="text-sm sm:text-base text-gray-500 mt-1 sm:mt-2">The latest masterpieces added to our collection.</p>
+                            </div>
+                            <button onclick="navigate('catalog')" class="hidden md:flex items-center text-royalBlue hover:text-warmGold font-medium transition-colors">
+                                View All <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+                            ${newArrivalsHtml}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Review System -->
+                <section class="py-12 sm:py-16 md:py-20 bg-white border-t border-champagne">
+                    <div class="max-w-3xl mx-auto px-4 scroll-anim">
+                        <div class="text-center mb-6 sm:mb-8 md:mb-10">
+                            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-royalBlue mb-3 sm:mb-4">Share Your Experience</h2>
+                            <p class="text-sm sm:text-base text-gray-500 max-w-xl mx-auto px-4">Google policy prevents automated posting to maps, but we make it easy! Generate your luxury review below, and we will copy it for you and take you straight to our Google Maps page to paste and post.</p>
+                        </div>
+                        <div class="bg-white p-4 sm:p-6 md:p-8 rounded-sm shadow-premium border border-champagne relative">
+                            <div id="ai-review-form">
+                                <div class="space-y-3 sm:space-y-4 mb-4 sm:mb-6">
+                                    <div>
+                                        <label class="block text-xs sm:text-sm text-gray-600 mb-1 font-medium">Your Name *</label>
+                                        <input type="text" id="ai-rev-name" class="w-full border border-gray-200 p-2.5 sm:p-3 rounded outline-none focus:border-warmGold transition-colors text-base" placeholder="e.g., John Doe" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs sm:text-sm text-gray-600 mb-1 font-medium">What did you purchase? (or general experience)</label>
+                                        <input type="text" id="ai-rev-product" class="w-full border border-gray-200 p-2.5 sm:p-3 rounded outline-none focus:border-warmGold transition-colors text-base" placeholder="e.g., Rolex Submariner, Great service...">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs sm:text-sm text-gray-600 mb-1 font-medium">How would you rate it?</label>
+                                        <select id="ai-rev-rating" class="w-full border border-gray-200 p-2.5 sm:p-3 rounded outline-none focus:border-warmGold text-warmGold font-bold transition-colors text-base">
+                                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                                            <option value="4">⭐⭐⭐⭐ Very Good</option>
+                                            <option value="3">⭐⭐⭐ Average</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs sm:text-sm text-gray-600 mb-1 font-medium">Any specific highlights? (Optional)</label>
+                                        <input type="text" id="ai-rev-highlights" class="w-full border border-gray-200 p-2.5 sm:p-3 rounded outline-none focus:border-warmGold transition-colors text-base" placeholder="e.g., fast shipping, beautiful packaging">
+                                    </div>
+                                </div>
+                                <button onclick="window.generateAIReview()" class="w-full bg-royalBlue text-white hover:bg-warmGold active:scale-95 py-3 sm:py-4 rounded-sm font-bold uppercase tracking-widest transition-colors flex items-center justify-center shadow-md text-sm sm:text-base touch-manipulation">
+                                    <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i> Generate AI Review
+                                </button>
+                            </div>
+                            <div id="ai-review-result" class="hidden mt-2">
+                                <label class="block text-xs sm:text-sm font-bold text-royalBlue mb-2">Your AI-Generated Review:</label>
+                                <textarea id="ai-rev-output" rows="5" class="w-full border border-champagne p-3 sm:p-4 rounded outline-none focus:border-warmGold text-gray-700 italic bg-offWhite/50 leading-relaxed text-sm sm:text-base resize-none"></textarea>
+                                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-4 sm:mt-6">
+                                    <button onclick="document.getElementById('ai-review-result').classList.add('hidden'); document.getElementById('ai-review-form').classList.remove('hidden');" class="flex-1 border border-gray-300 text-gray-600 py-2.5 sm:py-3 rounded-sm hover:bg-gray-50 active:scale-95 transition-colors uppercase tracking-wider text-xs font-bold touch-manipulation">Redo</button>
+                                    <button onclick="window.submitAIReview()" class="flex-1 bg-emerald-600 text-white py-2.5 sm:py-3 rounded-sm hover:bg-emerald-700 active:scale-95 transition-colors font-bold uppercase tracking-wider text-xs shadow-md flex items-center justify-center touch-manipulation">
+                                        <i data-lucide="copy" class="w-4 h-4 mr-2"></i> Save & Post to Google Maps
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Display Reviews -->
+                <section class="py-16 bg-white pb-24">
+                    <div class="max-w-7xl mx-auto px-4 scroll-anim">
+                        <h2 class="font-serif text-3xl font-bold text-royalBlue mb-8 text-center border-b border-champagne pb-6">Customer Reviews</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${reviewHtml}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Subscribe Section -->
+                <section class="py-12 sm:py-16 md:py-20 bg-royalBlue text-white">
+                    <div class="max-w-4xl mx-auto px-4 text-center scroll-anim">
+                        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">Join Our Exclusive Circle</h2>
+                        <p class="text-sm sm:text-base text-champagne mb-6 sm:mb-8 px-4">Subscribe to receive updates on new arrivals, special offers, and horological news directly from our owners.</p>
+                        <form onsubmit="event.preventDefault(); window.showAdminToast('Subscribed successfully!'); this.reset();" class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
+                            <input type="text" placeholder="Email Address or WhatsApp Number" required class="px-4 sm:px-6 py-2.5 sm:py-3 rounded-sm text-charcoal w-full sm:w-80 md:w-96 outline-none focus:ring-2 focus:ring-warmGold border-none text-base">
+                            <button type="submit" class="bg-warmGold hover:bg-white hover:text-royalBlue active:scale-95 text-white font-bold px-6 sm:px-8 py-2.5 sm:py-3 rounded-sm uppercase tracking-widest transition-colors shadow-premium text-sm sm:text-base touch-manipulation">Subscribe</button>
+                        </form>
+                    </div>
+                </section>
+            </div>`;
+        }
+
+        function createBrandCard(b) {
+            return `
+                <div class="bg-white border border-champagne rounded-sm overflow-hidden hover:shadow-premium transition-shadow flex flex-col scroll-anim">
+                    <div class="h-48 bg-offWhite relative">
+                        <img src="${b.img}" alt="${b.name}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-royalBlue/80 to-transparent flex items-end p-4">
+                            <h3 class="font-serif text-2xl font-bold text-white tracking-wider">${b.name}</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center text-xs text-gray-500 mb-3 uppercase tracking-wider">
+                            <span><i data-lucide="map-pin" class="w-3 h-3 inline mr-1"></i>${b.origin}</span>
+                            <span class="bg-champagne text-royalBlue px-2 py-1 rounded font-bold">${b.priceRange}</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-6 flex-grow leading-relaxed">${b.desc}</p>
+                        <button onclick="navigate('catalog', {brand: '${b.name}'})" class="w-full border border-royalBlue text-royalBlue hover:bg-royalBlue hover:text-white py-2 uppercase tracking-widest text-sm transition-colors rounded-sm mt-auto">Explore Collection</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBrandsPage() {
+            // Group by letters (but visually hiding the big A/B/C headers as requested to keep it simple)
+            const sortedBrands = [...brandsData].sort((a, b) => a.name.localeCompare(b.name));
+            let brandsHtml = '';
+            
+            sortedBrands.forEach(b => {
+                brandsHtml += createBrandCard(b);
+            });
+
+            return `
+            <div class="bg-offWhite py-16 min-h-screen fade-in">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-10">
+                        <h1 class="font-serif text-4xl md:text-5xl font-bold text-royalBlue mb-4">Our Curated Brands</h1>
+                        <p class="text-gray-600 max-w-2xl mx-auto">From Swiss heritage to modern independent watchmakers, discover the brands that define horological excellence.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        ${brandsHtml}
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderCatalogPage(params = {}) {
+            let selectedBrands = [];
+            if (params.brand && typeof params.brand === 'string') {
+                selectedBrands.push(params.brand);
+            } else if (params.brands && Array.isArray(params.brands)) {
+                selectedBrands = params.brands;
+            }
+
+            const maxPrice = params.maxPrice !== undefined ? params.maxPrice : 1000000;
+            const selectedMovements = params.movements || [];
+            const sortBy = params.sortBy || 'Featured';
+
+            let filteredProducts = [...products];
+
+            if (params.isSpecialOffersView) {
+                filteredProducts = filteredProducts.filter(p => p.isSpecialOffer);
+            }
+
+            if (selectedBrands.length > 0 && !selectedBrands.includes('ALL')) {
+                filteredProducts = filteredProducts.filter(p => selectedBrands.includes(p.brand));
+            }
+
+            filteredProducts = filteredProducts.filter(p => p.price <= maxPrice);
+
+            if (selectedMovements.length > 0) {
+                filteredProducts = filteredProducts.filter(p => selectedMovements.includes(p.movement));
+            }
+
+            if (sortBy === 'Price: Low to High') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'Price: High to Low') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'Newest') {
+                filteredProducts.reverse();
+            }
+            
+            const sortedBrands = [...brandsData].sort((a, b) => a.name.localeCompare(b.name));
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            const activeLetter = params.activeLetter || '';
+
+            const letterPanelHtml = `
+                <div class="flex flex-wrap gap-1 mb-4">
+                    <button class="letter-btn w-6 h-6 text-[10px] font-bold flex items-center justify-center rounded transition-colors cursor-pointer ${activeLetter === '' ? 'bg-royalBlue text-white' : 'bg-offWhite text-gray-500 hover:bg-champagne hover:text-royalBlue'}" data-l="" onclick="window.applyFilters(event, '')">ALL</button>
+                    ${alphabet.map(l => `
+                        <button class="letter-btn w-6 h-6 text-[10px] font-bold flex items-center justify-center rounded transition-colors cursor-pointer ${activeLetter === l ? 'bg-royalBlue text-white' : 'bg-offWhite text-gray-500 hover:bg-champagne hover:text-royalBlue'}" data-l="${l}" onclick="window.applyFilters(event, '${l}')">${l}</button>
+                    `).join('')}
+                </div>
+            `;
+
+            const prodHtml = filteredProducts.map(p => {
+                const badge = getBadgeConfig(p.status, p.originalPrice);
+                return `
+                <div class="product-card bg-white rounded-sm overflow-hidden flex flex-col border border-champagne scroll-anim">
+                    <div class="absolute top-3 left-3 z-10 flex flex-col gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white px-3 py-1 rounded-full ${badge.color} shadow-sm">${badge.text}</span>
+                    </div>
+                    <div class="relative h-64 overflow-hidden bg-offWhite cursor-pointer" onclick="navigate('product', '${p.id}')">
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover object-center img-hover-zoom">
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <span class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">${p.brand}</span>
+                        <h3 class="font-serif text-lg font-bold text-royalBlue mb-1 leading-tight truncate cursor-pointer hover:text-warmGold" onclick="navigate('product', '${p.id}')">${p.name}</h3>
+                        <p class="text-xs text-gray-400 mb-3">${p.movement} • ${p.case}</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <div class="flex flex-col">
+                                ${p.originalPrice ? `<span class="text-[10px] text-gray-400 line-through">${formatCurrency(p.originalPrice)}</span>` : ''}
+                                <span class="font-medium text-charcoal text-sm">${formatCurrency(p.price)}</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="navigate('ar-tryon'); event.stopPropagation();" class="w-8 h-8 rounded-full bg-champagne text-royalBlue hover:bg-warmGold hover:text-white transition-colors flex items-center justify-center" title="Try On Wrist">
+                                    <i data-lucide="scan-line" class="w-3 h-3"></i>
+                                </button>
+                                <button onclick="addToCart('${p.id}'); event.stopPropagation();" class="w-8 h-8 rounded-full bg-royalBlue text-white hover:bg-warmGold transition-colors flex items-center justify-center" title="Add to Cart">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            return `
+            <div class="bg-white min-h-screen fade-in py-8">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Header -->
+                    <div class="flex justify-between items-center mb-8 border-b border-champagne pb-4">
+                        <h1 class="font-serif text-3xl font-bold text-royalBlue">${params.isSpecialOffersView ? "Special Offers" : "The Catalog"} <span class="text-sm font-sans text-gray-400 ml-2 font-normal">${filteredProducts.length} items</span></h1>
+                        <div class="flex items-center space-x-4 text-sm">
+                            <span class="text-gray-500">Sort By:</span>
+                            <select id="filter-sort" onchange="window.applyFilters(event)" class="border border-champagne bg-white text-royalBlue py-1 px-3 outline-none focus:border-warmGold">
+                                <option value="Featured" ${sortBy === 'Featured' ? 'selected' : ''}>Featured</option>
+                                <option value="Price: Low to High" ${sortBy === 'Price: Low to High' ? 'selected' : ''}>Price: Low to High</option>
+                                <option value="Price: High to Low" ${sortBy === 'Price: High to Low' ? 'selected' : ''}>Price: High to Low</option>
+                                <option value="Newest" ${sortBy === 'Newest' ? 'selected' : ''}>Newest</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row gap-8">
+                        <!-- Sidebar Filters -->
+                        <aside class="w-full lg:w-64 flex-shrink-0 space-y-8">
+                            <div>
+                                <h3 class="font-bold text-royalBlue mb-4 uppercase text-xs tracking-widest border-b border-champagne pb-2">Brands</h3>
+                                ${letterPanelHtml}
+                                <div class="space-y-2 max-h-[400px] overflow-y-auto custom-scrollbar text-sm text-gray-600 pr-2">
+                                    <label class="flex items-center cursor-pointer hover:text-royalBlue"><input type="checkbox" class="mr-2 accent-royalBlue filter-brand" value="ALL" onchange="window.applyFilters(event)" ${selectedBrands.length === 0 ? 'checked' : ''}> All Brands</label>
+                                    ${sortedBrands.map(b => {
+                                        const letter = b.name.charAt(0).toUpperCase();
+                                        const displayClass = activeLetter !== '' && letter !== activeLetter ? 'hidden' : 'flex';
+                                        return `<label class="${displayClass} items-center cursor-pointer hover:text-royalBlue"><input type="checkbox" class="mr-2 accent-royalBlue filter-brand" value="${b.name}" onchange="window.applyFilters(event)" ${selectedBrands.includes(b.name) ? 'checked' : ''}> ${b.name}</label>`;
+                                    }).join('')}
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-royalBlue mb-4 uppercase text-xs tracking-widest border-b border-champagne pb-2">Price</h3>
+                                <input type="range" id="filter-price" min="0" max="1000000" step="5000" value="${maxPrice}" oninput="document.getElementById('price-val').innerText = formatCurrency(Number(this.value))" onchange="window.applyFilters(event)" class="w-full">
+                                <div class="flex justify-between text-xs text-gray-500 mt-2">
+                                    <span>₹0</span>
+                                    <span id="price-val">${formatCurrency(maxPrice)}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-royalBlue mb-4 uppercase text-xs tracking-widest border-b border-champagne pb-2">Movement</h3>
+                                <div class="space-y-2 text-sm text-gray-600">
+                                    <label class="flex items-center"><input type="checkbox" class="mr-2 accent-royalBlue filter-movement" value="Automatic" onchange="window.applyFilters(event)" ${selectedMovements.includes('Automatic') ? 'checked' : ''}> Automatic</label>
+                                    <label class="flex items-center"><input type="checkbox" class="mr-2 accent-royalBlue filter-movement" value="Quartz" onchange="window.applyFilters(event)" ${selectedMovements.includes('Quartz') ? 'checked' : ''}> Quartz</label>
+                                    <label class="flex items-center"><input type="checkbox" class="mr-2 accent-royalBlue filter-movement" value="Mechanical" onchange="window.applyFilters(event)" ${selectedMovements.includes('Mechanical') ? 'checked' : ''}> Mechanical</label>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Product Grid -->
+                        <div class="flex-grow">
+                            ${filteredProducts.length > 0 ? 
+                                `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">${prodHtml}</div>` : 
+                                `<div class="text-center py-20"><p class="text-gray-500">No products found matching your criteria.</p></div>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderProductPage(params) {
+            const id = params.id || params;
+            const product = products.find(p => p.id === id);
+            if(!product) return `<div class="text-center py-20 text-red-500">Product not found.</div>`;
+            
+            const badge = getBadgeConfig(product.status, product.originalPrice);
+            const isOutOfStock = product.status === 'Pre-Order' || product.status.includes('Out of Stock');
+            
+            const buttonsHtml = isOutOfStock ? 
+                `<button onclick="window.openCheckoutModal('Pre-Order Request: ${product.brand} ${product.name}', ${product.price})" class="flex-1 bg-royalBlue text-white hover:bg-royalBlue/90 active:scale-95 py-3 sm:py-4 uppercase tracking-widest text-xs sm:text-sm font-semibold transition-all rounded-sm animate-pulse shadow-md touch-manipulation">Pre-Order Now</button>
+                 <button class="flex-1 border border-royalBlue text-royalBlue hover:bg-champagne active:scale-95 py-3 sm:py-4 uppercase tracking-widest text-xs sm:text-sm font-semibold transition-all rounded-sm touch-manipulation">Notify Me</button>` :
+                `<button onclick="addToCart('${product.id}')" class="flex-1 bg-warmGold text-white hover:bg-yellow-600 active:scale-95 py-3 sm:py-4 uppercase tracking-widest text-xs sm:text-sm font-semibold transition-all rounded-sm shadow-premium touch-manipulation">Add to Cart</button>
+                 <button onclick="window.openCheckoutModal('Buy Now Request: ${product.brand} ${product.name}', ${product.price})" class="flex-1 border border-royalBlue text-royalBlue hover:bg-royalBlue hover:text-white active:scale-95 py-3 sm:py-4 uppercase tracking-widest text-xs sm:text-sm font-semibold transition-all rounded-sm touch-manipulation">Buy Now</button>`;
+
+            const mediaList = product.media || [{type: 'image', src: product.img}];
+            const mediaStripHtml = mediaList.map((m, i) => `
+                <div class="w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 bg-offWhite border ${i===0?'border-warmGold':'border-champagne opacity-60 hover:opacity-100'} rounded-sm cursor-pointer relative overflow-hidden flex-shrink-0 active:scale-95 transition-transform touch-manipulation" onclick="document.getElementById('main-product-img').src='${m.src}'">
+                    <img src="${m.src}" class="w-full h-full object-cover">
+                    ${m.type==='video' ? `<div class="absolute inset-0 flex items-center justify-center bg-black/30 text-white"><i data-lucide="play" class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6"></i></div>` : ''}
+                </div>
+            `).join('');
+
+            let alerts = JSON.parse(localStorage.getItem('ws_alerts')) || [];
+            let isAlertEnabled = alerts.includes(product.id);
+            let alertBtnHtml = '';
+            if(!product.isSpecialOffer) {
+                if(isAlertEnabled) {
+                    alertBtnHtml = `<span class="text-xs font-medium text-emerald-600 flex items-center mb-6 w-max"><i data-lucide="check-circle" class="w-4 h-4 mr-1"></i> Price Drop Alert Enabled</span>`;
+                } else {
+                    alertBtnHtml = `<button onclick="window.togglePriceDrop('${product.id}')" class="text-xs font-medium text-royalBlue flex items-center hover:text-warmGold mb-6 transition-colors w-max"><i data-lucide="bell-ring" class="w-4 h-4 mr-1"></i> Alert Me on Price Drop</button>`;
+                }
+            }
+
+            return `
+            <div class="bg-white min-h-screen fade-in py-4 sm:py-6 md:py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Breadcrumbs -->
+                    <div class="text-xs text-gray-500 mb-4 sm:mb-6 md:mb-8 uppercase tracking-wider">
+                        <span class="cursor-pointer hover:text-royalBlue" onclick="navigate('home')">Home</span> / 
+                        <span class="cursor-pointer hover:text-royalBlue" onclick="navigate('catalog', {brand: '${product.brand}'})">${product.brand}</span> / 
+                        <span class="text-charcoal">${product.name}</span>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-6 sm:gap-8 md:gap-12">
+                        <!-- Image Gallery -->
+                        <div class="md:w-1/2">
+                            <div class="bg-offWhite rounded-sm relative aspect-square mb-3 sm:mb-4 flex items-center justify-center p-4 sm:p-6 md:p-8 overflow-hidden group">
+                                <img id="main-product-img" src="${mediaList[0].src}" alt="${product.name}" class="max-w-full max-h-full object-contain shadow-lg transition-transform duration-500 group-hover:scale-150 cursor-crosshair">
+                                <div class="absolute top-2 left-2 sm:top-4 sm:left-4">
+                                     <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white px-2 sm:px-3 py-1 rounded-full ${badge.color} shadow-sm">${badge.text}</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2 sm:gap-4 overflow-x-auto pb-2 no-scrollbar">
+                                ${mediaStripHtml}
+                            </div>
+                        </div>
+
+                        <!-- Product Info -->
+                        <div class="md:w-1/2 flex flex-col">
+                            <h2 class="text-xs sm:text-sm text-gray-500 uppercase tracking-widest mb-1 sm:mb-2">${product.brand}</h2>
+                            <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-royalBlue mb-3 sm:mb-4 leading-tight">${product.name}</h1>
+                            
+                            <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+                                <div class="flex text-warmGold">
+                                    <i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i><i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i><i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i><i data-lucide="star" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i><i data-lucide="star-half" class="w-3 h-3 sm:w-4 sm:h-4 fill-current"></i>
+                                </div>
+                                <span class="text-xs sm:text-sm text-gray-500">4.5 (24 reviews)</span>
+                                <span class="hidden sm:inline text-gray-300">|</span>
+                                <span class="text-xs sm:text-sm text-gray-500">Model: ${product.id.toUpperCase()}</span>
+                            </div>
+
+                            <div class="flex flex-wrap items-end gap-2 sm:gap-4 mb-4 border-b border-champagne pb-4">
+                                ${product.originalPrice ? `<span class="text-lg sm:text-xl text-gray-400 line-through">${formatCurrency(product.originalPrice)}</span>` : ''}
+                                <span class="text-2xl sm:text-3xl font-bold text-charcoal">${formatCurrency(product.price)}</span>
+                                <span class="text-[10px] sm:text-xs text-gray-500 mb-1">(Incl. of all taxes)</span>
+                            </div>
+                            
+                            ${alertBtnHtml}
+
+                            <!-- Key Specs -->
+                            <div class="grid grid-cols-2 gap-y-3 sm:gap-y-4 gap-x-4 sm:gap-x-8 mb-6 sm:mb-8 text-xs sm:text-sm">
+                                <div class="flex flex-col sm:flex-row sm:justify-between border-b border-gray-100 pb-2 gap-1"><span class="text-gray-500">Movement</span><span class="font-medium text-charcoal sm:text-right">${product.movement}</span></div>
+                                <div class="flex flex-col sm:flex-row sm:justify-between border-b border-gray-100 pb-2 gap-1"><span class="text-gray-500">Case Size</span><span class="font-medium text-charcoal sm:text-right">${product.case}</span></div>
+                                <div class="flex flex-col sm:flex-row sm:justify-between border-b border-gray-100 pb-2 gap-1"><span class="text-gray-500">Water Res.</span><span class="font-medium text-charcoal sm:text-right">${product.water}</span></div>
+                                <div class="flex flex-col sm:flex-row sm:justify-between border-b border-gray-100 pb-2 gap-1"><span class="text-gray-500">Strap</span><span class="font-medium text-charcoal sm:text-right">${product.strap}</span></div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-4 sm:mb-6">
+                                ${buttonsHtml}
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8">
+                                <button onclick="navigate('ar-tryon')" class="w-full bg-champagne text-royalBlue hover:bg-warmGold hover:text-white py-2.5 sm:py-3 uppercase tracking-widest text-xs sm:text-sm font-semibold transition-all rounded-sm flex items-center justify-center">
+                                    <i data-lucide="scan-face" class="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2"></i> <span class="hidden sm:inline">Try On Wrist (AR)</span><span class="sm:hidden">AR Try-On</span>
+                                </button>
+                                <button onclick="window.open360View('${product.id}')" class="w-full border border-champagne text-royalBlue hover:border-warmGold py-2.5 sm:py-3 uppercase tracking-widest text-xs sm:text-sm font-semibold transition-all rounded-sm flex items-center justify-center">
+                                    <i data-lucide="rotate-3d" class="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2"></i> 360° View
+                                </button>
+                            </div>
+
+                            <!-- Accordion -->
+                            <div class="space-y-3 sm:space-y-4">
+                                <div class="border border-champagne rounded-sm p-3 sm:p-4 cursor-pointer">
+                                    <h3 class="font-bold text-royalBlue flex justify-between text-sm sm:text-base">Description <i data-lucide="chevron-down" class="w-4 h-4 sm:w-5 sm:h-5"></i></h3>
+                                    <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">A masterpiece of horology. The ${product.name} blends technical precision with aesthetic perfection. Crafted for those who appreciate the finer things in life, featuring a meticulously finished ${product.movement.toLowerCase()} movement.</p>
+                                </div>
+                                <div class="border border-champagne rounded-sm p-3 sm:p-4 cursor-pointer">
+                                    <h3 class="font-bold text-royalBlue flex justify-between text-sm sm:text-base">Shipping & Returns <i data-lucide="chevron-right" class="w-4 h-4 sm:w-5 sm:h-5"></i></h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderAdminPage() {
+            if (!sessionStorage.getItem('admin_logged_in')) {
+                return `
+                <div class="min-h-[70vh] flex items-center justify-center bg-offWhite fade-in">
+                    <div class="bg-white p-8 rounded-lg shadow-premium max-w-md w-full border border-champagne">
+                        <h2 class="font-serif text-3xl font-bold text-royalBlue text-center mb-6">Admin Portal</h2>
+                        <form onsubmit="event.preventDefault(); window.loginAdmin();">
+                            <input type="password" id="admin-password" placeholder="Enter Admin Password" class="w-full border border-gray-300 p-3 rounded mb-4 outline-none focus:border-royalBlue">
+                            <button type="submit" class="w-full bg-royalBlue text-white py-3 rounded hover:bg-warmGold transition-colors">Login</button>
+                        </form>
+                    </div>
+                </div>`;
+            }
+
+            const totalProducts = products.length;
+            const outOfStock = products.filter(p => p.status === 'Pre-Order' || p.status.includes('Out of Stock')).length;
+            const lowStock = products.filter(p => p.status === 'Low Stock').length;
+            const activeOffersCount = products.filter(p => p.isSpecialOffer).length;
+            const sortedBrands = [...brandsData].sort((a, b) => a.name.localeCompare(b.name));
+
+            let tabContent = '';
+            if(adminTab === 'inventory') tabContent = getAdminInventoryHtml(totalProducts, outOfStock, lowStock, sortedBrands);
+            if(adminTab === 'offers') tabContent = getAdminOffersHtml();
+            if(adminTab === 'banners') tabContent = getAdminBannersHtml();
+
+            return `
+            <div class="bg-gray-50 min-h-screen fade-in relative">
+                <div class="bg-royalBlue text-white pt-6 pb-20 px-8">
+                    <div class="max-w-7xl mx-auto flex justify-between items-center mb-6">
+                        <h1 class="font-serif text-2xl font-bold">Store Dashboard</h1>
+                        <button onclick="window.logoutAdmin()" class="text-sm hover:text-warmGold transition-colors flex items-center"><i data-lucide="log-out" class="w-4 h-4 mr-1"></i> Logout</button>
+                    </div>
+                    <div class="max-w-7xl mx-auto flex gap-4 text-sm font-medium border-b border-white/20">
+                        <button class="px-4 py-2 ${adminTab === 'inventory' ? 'border-b-2 border-warmGold text-warmGold' : 'border-b-2 border-transparent hover:text-warmGold transition-colors'}" onclick="window.switchAdminTab('inventory')">Inventory & Brands</button>
+                        <button class="px-4 py-2 ${adminTab === 'offers' ? 'border-b-2 border-warmGold text-warmGold' : 'border-b-2 border-transparent hover:text-warmGold transition-colors'}" onclick="window.switchAdminTab('offers')">Special Offers (${activeOffersCount})</button>
+                        <button class="px-4 py-2 ${adminTab === 'banners' ? 'border-b-2 border-warmGold text-warmGold' : 'border-b-2 border-transparent hover:text-warmGold transition-colors'}" onclick="window.switchAdminTab('banners')">Banner Manager</button>
+                    </div>
+                </div>
+                
+                <div class="max-w-7xl mx-auto px-8 -mt-8 pb-20">
+                    <!-- Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8 slide-up">
+                        <div class="bg-white p-6 rounded shadow-sm border border-gray-100 flex flex-col">
+                            <span class="text-gray-500 text-sm uppercase mb-1">Total Products</span>
+                            <span class="text-3xl font-bold text-royalBlue">${totalProducts}</span>
+                        </div>
+                        <div class="bg-white p-6 rounded shadow-sm border border-gray-100 flex flex-col">
+                            <span class="text-gray-500 text-sm uppercase mb-1">Today's Revenue</span>
+                            <span class="text-3xl font-bold text-royalBlue">₹2,34,500</span>
+                        </div>
+                        <div class="bg-white p-6 rounded shadow-sm border border-red-100 flex flex-col">
+                            <span class="text-red-500 text-sm uppercase mb-1">Out of Stock</span>
+                            <span class="text-3xl font-bold text-red-600">${outOfStock}</span>
+                        </div>
+                        <div class="bg-white p-6 rounded shadow-sm border border-amber-100 flex flex-col">
+                            <span class="text-amber-500 text-sm uppercase mb-1">Low Stock Alerts</span>
+                            <span class="text-3xl font-bold text-amber-600">${lowStock}</span>
+                        </div>
+                    </div>
+
+                    ${tabContent}
+                </div>
+            </div> 
+
+            <!-- Add Product Modal (Hidden) -->
+            <div id="add-product-modal" class="fixed inset-0 bg-black/50 z-[9999] hidden items-center justify-center p-4">
+                <div class="bg-white rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 relative slide-up" onclick="event.stopPropagation()">
+                    <button onclick="window.closeAddProductModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800"><i data-lucide="x" class="w-6 h-6"></i></button>
+                    <h2 id="modal-title" class="font-serif text-2xl font-bold text-royalBlue mb-6 border-b border-champagne pb-4">Add New Product</h2>
+                    
+                    <form id="add-product-form" onsubmit="event.preventDefault(); window.saveProduct();" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-600 mb-1">Product Name *</label>
+                            <input type="text" id="new-prod-name" required class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-end mb-1">
+                                <label class="block text-gray-600">Brand *</label>
+                                <button type="button" onclick="window.toggleNewBrandInput()" id="toggle-brand-btn" class="text-xs text-royalBlue hover:text-warmGold transition-colors font-medium">+ Add New</button>
+                            </div>
+                            <select id="new-prod-brand" required class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                                ${sortedBrands.map(b => `<option value="${b.name}">${b.name}</option>`).join('')}
+                            </select>
+                            <input type="text" id="new-prod-brand-custom" placeholder="Type new brand name" class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue hidden">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 mb-1">Stock Status *</label>
+                            <select id="new-prod-status" class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                                <option value="In Stock">In Stock</option>
+                                <option value="Low Stock">Low Stock</option>
+                                <option value="Pre-Order">Pre-Order</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 mb-1">Price (₹) *</label>
+                            <input type="number" id="new-prod-price" required min="0" class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 mb-1">Original Price (for Sale) (₹)</label>
+                            <input type="number" id="new-prod-orig-price" min="0" class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 mb-1">Gender</label>
+                            <select id="new-prod-gender" class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                                <option value="Men">Men</option>
+                                <option value="Women">Women</option>
+                                <option value="Unisex">Unisex</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 mb-1">Movement</label>
+                            <select id="new-prod-movement" class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                                <option value="Automatic">Automatic</option>
+                                <option value="Quartz">Quartz</option>
+                                <option value="Mechanical">Mechanical</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 mb-1">Case Size (e.g., 42mm)</label>
+                            <input type="text" id="new-prod-case" value="40mm" required class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 mb-1">Water Resistance (e.g., 50m)</label>
+                            <input type="text" id="new-prod-water" value="50m" required class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-600 mb-1">Strap Material</label>
+                            <input type="text" id="new-prod-strap" value="Leather" required class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-gray-600 mb-1">Image URL (Optional)</label>
+                            <input type="url" id="new-prod-img" placeholder="Will use a reliable fallback if empty" class="w-full border border-gray-300 p-2 rounded outline-none focus:border-royalBlue">
+                        </div>
+                        <div class="md:col-span-2 mt-4 flex justify-end gap-3">
+                            <button type="button" onclick="window.closeAddProductModal()" class="px-6 py-2 border border-gray-300 text-gray-600 rounded hover:bg-gray-50 transition-colors">Cancel</button>
+                            <button type="submit" id="modal-submit-btn" class="px-6 py-2 bg-royalBlue text-white rounded hover:bg-warmGold transition-colors">Add Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>`;
+        }
+
+        // ==========================================
+        // ADMIN SPECIFIC LOGIC GLOBALS
+        // ==========================================
+        window.loginAdmin = () => {
+            const pass = document.getElementById('admin-password').value;
+            if(pass === 'watchstore2025' || pass === 'admin') {
+                sessionStorage.setItem('admin_logged_in', 'true');
+                render('admin');
+            } else {
+                alert('Invalid Password');
+            }
+        };
+
+        window.logoutAdmin = () => {
+            sessionStorage.removeItem('admin_logged_in');
+            navigate('home');
+        };
+
+        window.switchAdminTab = (tab) => {
+            adminTab = tab;
+            render('admin');
+        };
+
+        function getAdminInventoryHtml(totalProducts, outOfStock, lowStock, sortedBrands) {
+            return `
+            <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                    <h2 class="font-bold text-charcoal">Inventory Management</h2>
+                    <button class="bg-warmGold text-white px-4 py-2 text-sm rounded hover:bg-yellow-600 flex items-center" onclick="window.openAddProductModal()"><i data-lucide="plus" class="w-4 h-4 mr-1"></i> Add Product</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-500 border-b border-gray-200">
+                                <th class="p-4 font-medium">Product</th>
+                                <th class="p-4 font-medium">Brand</th>
+                                <th class="p-4 font-medium">Price</th>
+                                <th class="p-4 font-medium">Status</th>
+                                <th class="p-4 font-medium text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${products.map(p => `
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="p-4 flex items-center"><img src="${p.img}" class="w-10 h-10 object-cover rounded mr-3">${p.name}</td>
+                                <td class="p-4 text-gray-600">${p.brand}</td>
+                                <td class="p-4 font-medium">${formatCurrency(p.price)}</td>
+                                <td class="p-4">
+                                    <select onchange="window.updateProductStatus('${p.id}', this.value)" class="border border-gray-300 rounded px-2 py-1 text-xs outline-none focus:border-royalBlue ${p.status.includes('Stock') ? 'text-emerald-600' : 'text-red-500'}">
+                                        <option value="In Stock" ${p.status === 'In Stock' ? 'selected' : ''}>In Stock</option>
+                                        <option value="Low Stock" ${p.status === 'Low Stock' ? 'selected' : ''}>Low Stock</option>
+                                        <option value="Pre-Order" ${p.status === 'Pre-Order' ? 'selected' : ''}>Pre-Order / Out</option>
+                                    </select>
+                                </td>
+                                <td class="p-4 text-right">
+                                    <button class="text-royalBlue hover:text-warmGold mr-2" onclick="window.editProduct('${p.id}')"><i data-lucide="edit" class="w-4 h-4"></i></button>
+                                    <button class="text-red-400 hover:text-red-600" onclick="window.deleteProduct('${p.id}')"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                </td>
+                            </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden mt-8">
+                <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                    <h2 class="font-bold text-charcoal">Brands Management</h2>
+                    <span class="text-xs text-gray-500 font-medium">${brandsData.length} Active Brands</span>
+                </div>
+                <div class="overflow-x-auto max-h-[400px]">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead class="sticky top-0 z-10">
+                            <tr class="bg-gray-50 text-gray-500 border-b border-gray-200">
+                                <th class="p-4 font-medium w-16">Cover</th>
+                                <th class="p-4 font-medium">Brand Name</th>
+                                <th class="p-4 font-medium">Origin</th>
+                                <th class="p-4 font-medium text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${sortedBrands.map(b => `
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="p-4"><img src="${b.img}" class="w-10 h-10 object-cover rounded shadow-sm"></td>
+                                <td class="p-4 font-bold text-royalBlue">${b.name}</td>
+                                <td class="p-4 text-gray-600">${b.origin || 'Global'}</td>
+                                <td class="p-4 text-right">
+                                    <button class="text-red-400 hover:text-red-600" onclick="window.deleteBrand('${b.id}')" title="Delete Brand"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                </td>
+                            </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- System Settings -->
+            <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden mt-8">
+                <div class="p-4 border-b border-gray-100 bg-gray-50">
+                    <h2 class="font-bold text-charcoal">System Settings & Routing</h2>
+                </div>
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs text-gray-500 uppercase mb-1">WhatsApp Circuit Delay Number (Public)</label>
+                        <input type="text" value="+91 88280 90745" readonly class="w-full border border-gray-200 bg-gray-50 p-2 rounded text-gray-700 outline-none">
+                        <p class="text-xs text-gray-400 mt-1">Customers message this number. Original numbers are masked.</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500 uppercase mb-1">Owner Destination Number (Private)</label>
+                        <input type="text" value="+91 72083 24505" readonly class="w-full border border-gray-200 bg-gray-50 p-2 rounded text-gray-700 outline-none border-dashed border-red-200">
+                        <p class="text-xs text-gray-400 mt-1 text-red-400">Hidden from frontend. Circuit delay automatically routes here.</p>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function getAdminOffersHtml() {
+            return `
+            <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden mt-6 slide-up">
+                <div class="p-4 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+                    <h2 class="font-bold text-charcoal">Manage Special Offers</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-500 border-b border-gray-200">
+                                <th class="p-4 font-medium">Product</th>
+                                <th class="p-4 font-medium">Original Price</th>
+                                <th class="p-4 font-medium">Discount %</th>
+                                <th class="p-4 font-medium">Is Offer Active?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${products.map(p => `
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="p-4 flex items-center"><img src="${p.img}" class="w-10 h-10 object-cover rounded mr-3">${p.name}</td>
+                                <td class="p-4">${formatCurrency(p.originalPrice || p.price)}</td>
+                                <td class="p-4">
+                                    <input type="number" min="0" max="99" value="${p.offerDiscount || 0}" class="border rounded p-1 w-16 outline-none text-center" onchange="window.updateOfferDiscount('${p.id}', this.value)"> %
+                                </td>
+                                <td class="p-4">
+                                    <label class="flex items-center cursor-pointer text-royalBlue font-medium">
+                                        <input type="checkbox" class="mr-2 accent-warmGold w-4 h-4" ${p.isSpecialOffer ? 'checked' : ''} onchange="window.toggleSpecialOffer('${p.id}', this.checked)">
+                                        Active
+                                    </label>
+                                </td>
+                            </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>`;
+        }
+
+        function getAdminBannersHtml() {
+            return `
+            <div class="bg-white rounded shadow-sm border border-gray-100 overflow-hidden mt-6 slide-up">
+                <div class="p-4 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+                    <h2 class="font-bold text-charcoal">Manage Hero Banners</h2>
+                    <button onclick="window.addBanner()" class="bg-royalBlue text-white px-4 py-2 text-xs rounded hover:bg-warmGold flex items-center"><i data-lucide="plus" class="w-4 h-4 mr-1"></i> Add Banner</button>
+                </div>
+                <div class="p-6 space-y-6">
+                    ${bannerMedia.map((m, i) => `
+                        <div class="flex items-center gap-6 border p-4 rounded bg-offWhite/50 relative">
+                            <img src="${m.src}" class="w-32 h-20 object-cover rounded shadow">
+                            <div class="flex-grow grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-[10px] uppercase text-gray-500 font-bold">Headline</label>
+                                    <input type="text" value="${m.headline}" class="border p-2 w-full text-sm rounded outline-none" onchange="window.updateBanner(${i}, 'headline', this.value)">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] uppercase text-gray-500 font-bold">Image URL</label>
+                                    <input type="text" value="${m.src}" class="border p-2 w-full text-xs text-gray-500 rounded outline-none" onchange="window.updateBanner(${i}, 'src', this.value)">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] uppercase text-gray-500 font-bold">Subtext</label>
+                                    <input type="text" value="${m.subtext}" class="border p-2 w-full text-xs text-gray-500 rounded outline-none" onchange="window.updateBanner(${i}, 'subtext', this.value)">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] uppercase text-gray-500 font-bold">Button CTA text</label>
+                                    <input type="text" value="${m.cta}" class="border p-2 w-full text-xs text-gray-500 rounded outline-none" onchange="window.updateBanner(${i}, 'cta', this.value)">
+                                </div>
+                            </div>
+                            <button onclick="window.deleteBanner(${i})" class="text-red-400 hover:text-red-600 bg-white p-2 rounded shadow-sm border absolute -top-3 -right-3"><i data-lucide="x" class="w-4 h-4"></i></button>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>`;
+        }
+
+        window.updateOfferDiscount = (id, val) => {
+            const prod = products.find(p => p.id === id);
+            if(prod) { 
+                prod.offerDiscount = Number(val);
+                if(prod.originalPrice) {
+                    prod.price = prod.originalPrice - (prod.originalPrice * prod.offerDiscount / 100);
+                } 
+                persistInventoryData(); 
+                showAdminToast('Discount updated'); 
+            }
+        };
+
+        window.toggleSpecialOffer = (id, isActive) => {
+            const prod = products.find(p => p.id === id);
+            if(prod) { 
+                prod.isSpecialOffer = isActive; 
+                if(isActive && !prod.originalPrice) prod.originalPrice = prod.price;
+                if(isActive && !prod.offerDiscount) prod.offerDiscount = 10;
+                
+                if(isActive) {
+                    prod.price = prod.originalPrice - (prod.originalPrice * prod.offerDiscount / 100);
+                } else {
+                    prod.price = prod.originalPrice || prod.price;
+                    prod.originalPrice = null;
+                }
+                persistInventoryData(); 
+                showAdminToast(isActive ? 'Offer Activated' : 'Offer Deactivated'); 
+            }
+        };
+
+        window.addBanner = () => {
+            bannerMedia.push({ type: "image", src: reliableWatchImages[0], headline: "New Banner", subtext: "Subtext", cta: "Shop Now", ctaLink: "catalog" });
+            persistInventoryData();
+            render('admin');
+            showAdminToast('New banner added');
+        };
+        window.updateBanner = (index, field, val) => {
+            bannerMedia[index][field] = val;
+            persistInventoryData();
+        };
+        window.deleteBanner = (index) => {
+            bannerMedia.splice(index, 1);
+            persistInventoryData();
+            render('admin');
+            showAdminToast('Banner deleted', true);
+        };
+
+        window.updateProductStatus = (id, newStatus) => {
+            const prod = products.find(p => p.id === id);
+            if(prod) {
+                prod.status = newStatus;
+                persistInventoryData();
+                render('admin'); 
+                showAdminToast('Stock status updated');
+            }
+        };
+
+        window.deleteProduct = (id) => {
+            if (confirm("Are you sure you want to permanently delete this product?")) {
+                products = products.filter(p => p.id !== id);
+                persistInventoryData();
+                render('admin');
+                showAdminToast('Product deleted', true);
+            }
+        };
+
+        window.deleteBrand = (id) => {
+            if (confirm("Are you sure you want to permanently delete this brand? It will be removed from the catalog filters and the Brands page.")) {
+                brandsData = brandsData.filter(b => b.id !== id);
+                persistInventoryData();
+                render('admin');
+                showAdminToast('Brand deleted', true);
+            }
+        };
+
+        let editingProductId = null;
+        let isCustomBrand = false;
+
+        window.toggleNewBrandInput = (reset = false) => {
+            const select = document.getElementById('new-prod-brand');
+            const input = document.getElementById('new-prod-brand-custom');
+            const btn = document.getElementById('toggle-brand-btn');
+            if (!select || !input || !btn) return;
+            if (reset || isCustomBrand) {
+                isCustomBrand = false;
+                select.classList.remove('hidden'); select.required = true;
+                input.classList.add('hidden'); input.required = false; input.value = '';
+                btn.innerText = '+ Add New';
+            } else {
+                isCustomBrand = true;
+                select.classList.add('hidden'); select.required = false;
+                input.classList.remove('hidden'); input.required = true;
+                btn.innerText = 'Choose Existing';
+            }
+        };
+
+        window.openAddProductModal = () => {
+            editingProductId = null;
+            const modal = document.getElementById('add-product-modal');
+            if(modal) {
+                document.getElementById('modal-title').innerText = 'Add New Product';
+                document.getElementById('modal-submit-btn').innerText = 'Add Product';
+                document.getElementById('add-product-form').reset();
+                window.toggleNewBrandInput(true);
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => document.getElementById('new-prod-name').focus(), 50);
+            }
+        };
+
+        window.editProduct = (id) => {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            editingProductId = id;
+            const modal = document.getElementById('add-product-modal');
+            if(modal) {
+                document.getElementById('modal-title').innerText = 'Edit Product: ' + product.name;
+                document.getElementById('modal-submit-btn').innerText = 'Save Changes';
+                window.toggleNewBrandInput(true);
+                
+                document.getElementById('new-prod-name').value = product.name;
+                document.getElementById('new-prod-brand').value = product.brand;
+                document.getElementById('new-prod-price').value = product.price;
+                document.getElementById('new-prod-orig-price').value = product.originalPrice || '';
+                document.getElementById('new-prod-status').value = product.status;
+                document.getElementById('new-prod-gender').value = product.gender;
+                document.getElementById('new-prod-movement').value = product.movement;
+                document.getElementById('new-prod-case').value = product.case;
+                document.getElementById('new-prod-water').value = product.water;
+                document.getElementById('new-prod-strap').value = product.strap;
+                document.getElementById('new-prod-img').value = product.img;
+                
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => document.getElementById('new-prod-name').focus(), 50);
+            }
+        };
+
+        window.closeAddProductModal = () => {
+            const modal = document.getElementById('add-product-modal');
+            if(modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.getElementById('add-product-form').reset();
+                editingProductId = null;
+                isCustomBrand = false;
+            }
+        };
+
+        window.saveProduct = () => {
+            let brandName = '';
+            if (isCustomBrand) {
+                brandName = document.getElementById('new-prod-brand-custom').value.trim();
+                if (brandName && !brandsData.find(b => b.name.toLowerCase() === brandName.toLowerCase())) {
+                    brandsData.push({
+                        id: 'b' + (brandsData.length + 1),
+                        name: brandName,
+                        desc: 'A newly added curated brand for our exclusive collection.',
+                        origin: 'Global', priceRange: 'Premium',
+                        img: reliableWatchImages[Math.floor(Math.random() * reliableWatchImages.length)]
+                    });
+                }
+            } else {
+                brandName = document.getElementById('new-prod-brand').value;
+            }
+
+            const origPriceVal = document.getElementById('new-prod-orig-price').value;
+            
+            const productData = {
+                name: document.getElementById('new-prod-name').value,
+                brand: brandName,
+                price: Number(document.getElementById('new-prod-price').value),
+                originalPrice: origPriceVal ? Number(origPriceVal) : null,
+                status: document.getElementById('new-prod-status').value,
+                gender: document.getElementById('new-prod-gender').value,
+                movement: document.getElementById('new-prod-movement').value,
+                img: document.getElementById('new-prod-img').value || reliableWatchImages[Math.floor(Math.random() * reliableWatchImages.length)],
+                case: document.getElementById('new-prod-case').value,
+                water: document.getElementById('new-prod-water').value,
+                strap: document.getElementById('new-prod-strap').value
+            };
+            
+            if (editingProductId) {
+                const index = products.findIndex(p => p.id === editingProductId);
+                if (index !== -1) {
+                    products[index] = { ...products[index], ...productData };
+                }
+                showAdminToast('Product updated successfully!');
+            } else {
+                const newId = 'p' + (products.length + 1 + Math.floor(Math.random() * 1000));
+                products.unshift({ id: newId, ...productData, isSpecialOffer: false, media: [{type:'image', src:productData.img}] });
+                showAdminToast('Product added successfully!');
+            }
+            
+            persistInventoryData();
+            window.closeAddProductModal();
+            render('admin');
+        };
+
+        window.submitContactForm = () => {
+            const name = document.getElementById('contact-name').value;
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value;
+            const waMessage = `New Customer Enquiry via Website:\nName: ${name}\nSubject: ${subject}\nMessage: ${message}`;
+            sendWhatsApp(waMessage);
+        };
+
+        // ==========================================
+        // AR CAMERA LOGIC (SIMPLIFIED VERSION)
+        // ==========================================
+        let currentVideoStream = null;
+        
+        function stopCamera() {
+            if (currentVideoStream) {
+                currentVideoStream.getTracks().forEach(track => track.stop());
+                currentVideoStream = null;
+            }
+        }
+
+        window.startCamera = async () => {
+            const video = document.getElementById('ar-video');
+            const placeholder = document.getElementById('ar-placeholder');
+            const overlay = document.getElementById('cam-overlay');
+            const btn = document.getElementById('ar-start-btn');
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+                currentVideoStream = stream;
+                video.srcObject = stream;
+                video.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                overlay.classList.remove('hidden');
+                btn.innerText = 'Camera Active';
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+            } catch(e) {
+                alert("Camera API error: " + e.message);
+            }
+        };
+
+        window.changeARWatch = (productId, imgId) => {
+            if (!productId) return;
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                document.getElementById(imgId).src = product.img;
+            }
+        };
+
+        window.triggerPhotoUpload = () => {
+            document.getElementById('photo-upload-input').click();
+        };
+
+        window.handlePhotoUpload = (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('uploaded-photo-preview');
+                    const prompt = document.getElementById('photo-upload-prompt');
+                    const overlay = document.getElementById('photo-overlay');
+                    const reuploadBtn = document.getElementById('reupload-btn-container');
+
+                    preview.src = e.target.result;
+                    preview.classList.remove('hidden');
+                    prompt.classList.add('hidden');
+                    overlay.classList.remove('hidden');
+                    reuploadBtn.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        window.setupDraggable = function() {
+            const overlays = document.querySelectorAll(".ar-overlay-container");
+            if (overlays.length === 0) return;
+
+            overlays.forEach(overlay => {
+                let isDown = false;
+                let startX, startY, startLeft, startTop;
+
+                const startDrag = (e) => {
+                    isDown = true;
+                    startX = e.type.includes('mouse') ? e.pageX : e.touches[0].pageX;
+                    startY = e.type.includes('mouse') ? e.pageY : e.touches[0].pageY;
+                    
+                    const rect = overlay.getBoundingClientRect();
+                    const parentRect = overlay.parentElement.getBoundingClientRect();
+                    startLeft = rect.left - parentRect.left;
+                    startTop = rect.top - parentRect.top;
+                    
+                    overlay.style.transform = 'none';
+                    e.preventDefault(); e.stopPropagation(); 
+                };
+
+                const doDrag = (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.type.includes('mouse') ? e.pageX : e.touches[0].pageX;
+                    const y = e.type.includes('mouse') ? e.pageY : e.touches[0].pageY;
+                    
+                    const newLeft = startLeft + (x - startX);
+                    const newTop = startTop + (y - startY);
+                    
+                    overlay.style.left = `${newLeft}px`;
+                    overlay.style.top = `${newTop}px`;
+                };
+
+                const stopDrag = () => { isDown = false; };
+
+                overlay.addEventListener('mousedown', startDrag);
+                overlay.addEventListener('touchstart', startDrag, {passive: false});
+                document.addEventListener('mousemove', doDrag);
+                document.addEventListener('touchmove', doDrag, {passive: false});
+                document.addEventListener('mouseup', stopDrag);
+                document.addEventListener('touchend', stopDrag);
+            });
+        };
+
+        // ==========================================
+        // CATALOG FILTER LOGIC
+        // ==========================================
+        window.applyFilters = (event, forcedLetter = null) => {
+            let brandCheckboxes = Array.from(document.querySelectorAll('.filter-brand:checked'));
+            
+            if (event && event.target && event.target.value === 'ALL' && event.target.checked) {
+                document.querySelectorAll('.filter-brand').forEach(cb => { if(cb.value !== 'ALL') cb.checked = false; });
+                brandCheckboxes = [event.target];
+            } else if (event && event.target && event.target.classList.contains('filter-brand') && event.target.value !== 'ALL' && event.target.checked) {
+                const allCb = document.querySelector('.filter-brand[value="ALL"]');
+                if(allCb) allCb.checked = false;
+                brandCheckboxes = Array.from(document.querySelectorAll('.filter-brand:checked'));
+            }
+
+            let brands = brandCheckboxes.map(cb => cb.value).filter(v => v !== 'ALL');
+            const maxPrice = Number(document.getElementById('filter-price').value);
+            const movements = Array.from(document.querySelectorAll('.filter-movement:checked')).map(cb => cb.value);
+            const sortBy = document.getElementById('filter-sort').value;
+
+            let activeLetter = forcedLetter !== null ? forcedLetter : '';
+            if (forcedLetter === null) {
+                 const activeLetterBtn = document.querySelector('.letter-btn.bg-royalBlue');
+                 activeLetter = activeLetterBtn && activeLetterBtn.dataset ? activeLetterBtn.dataset.l : '';
+            }
+
+            const params = { brands, maxPrice, movements, sortBy, activeLetter };
+            render('catalog', params);
+        };
+
+        // ==========================================
+        // ROUTER IMPLEMENTATION
+        // ==========================================
+        function navigate(pageId, params = {}) {
+            stopCamera();
+            if(window.arCamera) { window.arCamera.stop(); window.arCamera = null; }
+            window.currentPage = pageId;
+            window.scrollTo(0, 0);
+            render(pageId, params);
+        }
+
+        function render(pageId, params = {}) {
+            const app = document.getElementById('app-content');
+            
+            switch(pageId) {
+                case 'home': 
+                    app.innerHTML = renderHomePage(); 
+                    startHeroSlider();
+                    setTimeout(() => window.renderDNAQuestion(), 50);
+                    break;
+                case 'brands': app.innerHTML = renderBrandsPage(params); break;
+                case 'catalog': app.innerHTML = renderCatalogPage(params); break;
+                case 'special-offers': 
+                    params.isSpecialOffersView = true;
+                    app.innerHTML = renderCatalogPage(params); 
+                    break;
+                case 'product': app.innerHTML = renderProductPage(params); break;
+                case 'cart': app.innerHTML = renderCartPage(); break;
+                case 'ar-tryon': 
+                    app.innerHTML = renderARTryOnPage(); 
+                    setTimeout(window.setupDraggable, 100); 
+                    break;
+                case 'about': app.innerHTML = renderAboutPage(); break;
+                case 'contact': app.innerHTML = renderContactPage(); break;
+                case 'admin': app.innerHTML = renderAdminPage(); break;
+                default: app.innerHTML = renderHomePage();
+            }
+            
+            lucide.createIcons();
+            updateCartCount();
+            setupScrollAnimations();
+        }
+
+        // Initialize App
+        window.updateMegaMenuBrands = function() {
+            const sorted = [...brandsData].sort((a,b) => a.name.localeCompare(b.name));
+            const list = document.getElementById('mega-brand-list');
+            if(list) {
+                list.className = "columns-2 gap-4 text-sm text-gray-600 custom-scrollbar pr-2 max-h-[300px] overflow-y-auto";
+                list.innerHTML = sorted.map(b => `<li class="mb-2 break-inside-avoid"><a href="#" onclick="navigate('catalog', {brand: '${b.name}'})" class="hover:text-warmGold hover:translate-x-1 inline-block transition-transform truncate w-full" title="${b.name}">${b.name}</a></li>`).join('');
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.updateMegaMenuBrands();
+            updateTicker();
+            navigate('home');
+            
+            // Add sticky nav subtle shadow on scroll
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('main-nav');
+                if (window.scrollY > 10) {
+                    nav.classList.add('shadow-premium');
+                } else {
+                    nav.classList.remove('shadow-premium');
+                }
+            });
+        });
+
+    </script>
+    </div>
+</body>
+</html>
